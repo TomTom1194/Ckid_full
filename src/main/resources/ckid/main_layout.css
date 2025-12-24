@@ -1,0 +1,46 @@
+/*
+ * Empty Stylesheet file.
+ */
+
+.mainFxmlClass {
+
+}
+
+.header {
+    -fx-background-color: white;
+    -fx-padding: 0 20;
+    -fx-border-color: #e5e7eb;
+    -fx-border-width: 0 0 1 0;
+    -fx-width: 100%;
+}
+
+.btnsidebar {
+    -fx-background-color: white;
+    -fx-pref-width: 114;
+    -fx-pref-height: 26;
+    
+}
+
+.sidebar {
+    -fx-spacing: 8;
+    -fx-padding: 8 8;
+}
+
+.btnsidebar.active {
+    -fx-background-color: #e8f0ff;
+    -fx-text-fill: #1a4fff;
+    -fx-font-weight: bold;
+}
+
+
+#username {
+    -fx-text-fill: black;
+    -fx-font-weight: bold;
+    -fx-font-size: 14px;
+}
+
+.avatar {
+    -fx-background-color: #1e88e5; /* xanh dương */
+    -fx-background-radius: 50%;
+    -fx-padding: 4;
+}
