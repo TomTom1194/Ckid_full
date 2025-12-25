@@ -21,10 +21,11 @@
     <top>
         <HBox alignment="CENTER_LEFT" spacing="10" styleClass="header">
             <children>
-                <ImageView fitHeight="42.0" fitWidth="46.0" preserveRatio="true">
+                <ImageView fitHeight="54.0" fitWidth="66.0" preserveRatio="true" styleClass="logo">
                <image>
-                  <Image url="@../../asset/images/logo.png" />
-               </image></ImageView>
+                  <Image url="@../asset/images/logo.png" />
+               </image>
+                </ImageView>
                 
                 <!-- Spacer -->
                 <Region HBox.hgrow="ALWAYS" />
@@ -53,7 +54,7 @@
 
     <!-- CONTENT -->
     <center>
-        <StackPane fx:id="contentPane" prefHeight="280.0" prefWidth="768.0" />
+        <StackPane fx:id="contentPane" prefHeight="280.0" prefWidth="482.0" />
     </center>
 
 </BorderPane>

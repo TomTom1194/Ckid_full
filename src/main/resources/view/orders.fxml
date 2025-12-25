@@ -1,14 +1,53 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import java.net.URL?>
+<?import javafx.scene.control.DatePicker?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
 <?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.text.Font?>
 
-<AnchorPane id="AnchorPane" prefHeight="400.0" prefWidth="600.0" styleClass="mainFxmlClass" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/25" fx:controller="com.ckid.OrdersController">
+<BorderPane id="AnchorPane" prefHeight="400.0" prefWidth="889.0" styleClass="mainFxmlClass" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ckid.OrdersController">
     <stylesheets>
         <URL value="@/styles/orders.css" />
     </stylesheets>
-   <children>
-      <Label layoutX="241.0" layoutY="101.0" text="Order" />
-   </children>
-</AnchorPane>
+    <top>
+        <Label text="Order List" textAlignment="CENTER" BorderPane.alignment="CENTER">
+            <font>
+                <Font size="17.0" />
+            </font>
+        </Label>
+    </top>
+    <center>
+        <AnchorPane>
+            <children>
+                <TableView fx:id="tbOrders" layoutY="36.0" prefHeight="300.0" prefWidth="848.0" BorderPane.alignment="CENTER">
+            <columns>
+                <TableColumn fx:id="col_orderid" prefWidth="75.0" text="order_id" />
+                <TableColumn fx:id="col_customerid" prefWidth="93.0" text="customer_id" />
+            <TableColumn fx:id="col_employee_id" prefWidth="93.0" text="employee_id" />
+            <TableColumn fx:id="col_order_date" prefWidth="93.0" text="order_date" />
+            <TableColumn fx:id="col_vouchercode" prefWidth="112.0" text="voucher_code" />
+            <TableColumn fx:id="col_discountvalue" prefWidth="116.0" text="discount_value" />
+                  <TableColumn fx:id="col_totalamount" prefWidth="116.0" text="total_amount" />
+                  <TableColumn fx:id="col_paymentmethod" prefWidth="116.0" text="payment_method" />
+            </columns>
+        </TableView>
+            <DatePicker fx:id="dpOrderDate" layoutX="14.0" layoutY="1.0" />
+            </children>
+        </AnchorPane>
+        
+    </center>
+    <bottom>
+        <HBox alignment="CENTER_LEFT" spacing="10" styleClass="header">
+            <children>
+                <Label fx:id="lalTotal" prefHeight="28.0" prefWidth="66.0" text="Tổng: 0 đơn" />
+                <Label fx:id="lblPage" prefHeight="29.0" prefWidth="58.0" text="Trang 1/10" />
+            </children>
+        </HBox>
+    </bottom>
+   
+</BorderPane>
