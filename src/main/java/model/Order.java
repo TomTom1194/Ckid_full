@@ -18,7 +18,7 @@ public class Order {
     private float total_amount;
     private String payment_method;
     private String voucher_code;
-    private int discount_value;
+    private float discount_value;
 
     public int getOrder_id() {
         return order_id;
@@ -48,13 +48,60 @@ public class Order {
         return voucher_code;
     }
 
-    public int getDiscount_value() {
+    public float getDiscount_value() {
         return discount_value;
     }
 
     @Override
     public String toString() {
         return "Orders{" + "order_id=" + order_id + ", customer_id=" + customer_id + ", employee_id=" + employee_id + ", order_date=" + order_date + ", total_amount=" + total_amount + ", payment_method=" + payment_method + ", voucher_code=" + voucher_code + ", discount_value=" + discount_value + '}';
+    }
+
+    public void setOrder_id(int order_id) {
+        this.order_id = order_id;
+    }
+
+    public void setCustomer_id(int customer_id) {
+        this.customer_id = customer_id;
+    }
+
+    public void setEmployee_id(String employee_id) {
+        this.employee_id = employee_id;
+    }
+
+    public void setOrder_date(LocalDateTime order_date) {
+        this.order_date = order_date;
+    }
+
+    public void setTotal_amount(float total_amount) {
+        this.total_amount = total_amount;
+    }
+
+    public void setPayment_method(String payment_method) {
+        this.payment_method = payment_method;
+    }
+
+    public void setVoucher_code(String voucher_code) {
+        this.voucher_code = voucher_code;
+    }
+
+    public void setDiscount_value(int discount_value) {
+        this.discount_value = discount_value;
+    }
+
+    public Order() {
+    }
+    
+
+    public Order(int order_id, int customer_id, String employee_id, LocalDateTime order_date, float total_amount, String payment_method, String voucher_code, int discount_value) {
+        this.order_id = order_id;
+        this.customer_id = customer_id;
+        this.employee_id = employee_id;
+        this.order_date = order_date;
+        this.total_amount = total_amount;
+        this.payment_method = payment_method;
+        this.voucher_code = voucher_code;
+        this.discount_value = discount_value;
     }
     
     
