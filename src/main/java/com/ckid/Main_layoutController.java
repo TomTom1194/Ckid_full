@@ -30,8 +30,8 @@ public class Main_layoutController implements Initializable {
     private Button btnEmployees;
     @FXML
     private Button btnIngredients;
-    @FXML
-    private Button btnSalary;
+//    @FXML
+//    private Button btnSalary;
     @FXML
     private Button btnCustomers;
     @FXML
@@ -45,6 +45,16 @@ public class Main_layoutController implements Initializable {
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
+//        System.out.println("btnOrders=" + btnOrders);
+//        System.out.println("btnMenu=" + btnMenu);
+//        System.out.println("btnEmployees=" + btnEmployees);
+//        System.out.println("btnIngredients=" + btnIngredients);
+//        System.out.println("btnCustomers=" + btnCustomers);
+//        System.out.println("btnVouchers=" + btnVouchers);
+//        System.out.println("btnCalculating=" + btnCalculating);
+//        System.out.println("contentPane=" + contentPane);
+//        System.out.println("username=" + username);
+
         setUsername("Admin");
         openOrders();
     }
@@ -65,7 +75,7 @@ public class Main_layoutController implements Initializable {
 
     @FXML
     private void openEmployees() {
-        loadView("employees.fxml", btnEmployees);
+        loadView("employee_root.fxml", btnEmployees);
     }
 
     @FXML
@@ -73,21 +83,20 @@ public class Main_layoutController implements Initializable {
         loadView("ingredients.fxml", btnIngredients);
     }
 
-    @FXML
-    private void openSalary() {
-        loadView("salary.fxml", btnSalary);
-    }
-
+//    @FXML
+//    private void openSalary() {
+//        loadView("salary.fxml", btnSalary);
+//    }
     @FXML
     private void openCustomers() {
         loadView("customers.fxml", btnCustomers);
     }
-    
+
     @FXML
     private void openVouchers() {
         loadView("vouchers.fxml", btnVouchers);
     }
-    
+
     @FXML
     private void openCalculating() {
         loadView("calculating.fxml", btnCalculating);
@@ -96,7 +105,7 @@ public class Main_layoutController implements Initializable {
     private void loadView(String fxml, Button activeBtn) {
         try {
             FXMLLoader loader = new FXMLLoader(
-                getClass().getResource("/view/" + fxml)
+                    getClass().getResource("/view/" + fxml)
             );
             Parent view = loader.load();
             contentPane.getChildren().setAll(view);
@@ -110,7 +119,7 @@ public class Main_layoutController implements Initializable {
     private void setActiveButton(Button activeBtn) {
         Button[] buttons = {
             btnOrders, btnMenu, btnEmployees, btnIngredients,
-            btnSalary, btnCustomers, btnVouchers, btnCalculating
+            btnCustomers, btnVouchers, btnCalculating
         };
 
         for (Button btn : buttons) {

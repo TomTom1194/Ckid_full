@@ -93,7 +93,7 @@ public class Order {
     }
     
 
-    public Order(int order_id, int customer_id, String employee_id, LocalDateTime order_date, float total_amount, String payment_method, String voucher_code, int discount_value) {
+    public Order(int order_id, int customer_id, String employee_id, LocalDateTime order_date, float total_amount, String payment_method, String voucher_code, float discount_value) {
         this.order_id = order_id;
         this.customer_id = customer_id;
         this.employee_id = employee_id;

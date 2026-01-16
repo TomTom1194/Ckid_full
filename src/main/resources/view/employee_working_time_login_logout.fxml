@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="300.0" prefWidth="400.0"
+            xmlns="http://javafx.com/javafx/25"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.ckid.EmployeesLoginLogoutController">
+
+    <VBox alignment="CENTER" spacing="15"
+          AnchorPane.topAnchor="40"
+          AnchorPane.leftAnchor="50"
+          AnchorPane.rightAnchor="50">
+
+        <Label text="LOGIN">
+            <font>
+                <Font size="22"/>
+            </font>
+        </Label>
+
+        <TextField fx:id="usernameField" promptText="Username" prefWidth="250"/>
+
+        <PasswordField fx:id="passwordField" promptText="Password" prefWidth="250"/>
+
+        <Button text="LOGIN" prefWidth="120" onAction="#handleLogin"/>
+
+        <Label fx:id="errorLabel" textFill="RED"/>
+    </VBox>
+
+</AnchorPane>

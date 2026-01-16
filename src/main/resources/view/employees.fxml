@@ -1,14 +1,82 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.net.URL?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
-<AnchorPane id="AnchorPane" prefHeight="400.0" prefWidth="600.0" styleClass="mainFxmlClass" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/25" fx:controller="com.ckid.EmployeesController">
-    <stylesheets>
-        <URL value="@/styles/employees.css" />
-    </stylesheets>
-   <children>
-      <Label layoutX="231.0" layoutY="119.0" text="Employees" />
-   </children>
-</AnchorPane>
+
+<BorderPane prefHeight="479.0" prefWidth="852.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ckid.EmployeesController">
+
+    <!-- ===== TOP ===== -->
+    <top>
+        <HBox alignment="CENTER" prefHeight="46.0" spacing="10">
+            <Region HBox.hgrow="ALWAYS" />
+            <Label text="EMPLOYEE">
+
+                <font>
+                    <Font name="System Bold" size="22.0" />
+                </font>
+            </Label>
+            <Region HBox.hgrow="ALWAYS" />
+            <HBox alignment="CENTER" spacing="10">
+               
+
+            </HBox>
+
+        </HBox>
+    </top>
+
+    <!-- ===== CENTER ===== -->
+    <center>
+        <VBox spacing="10">
+            <HBox spacing="10">
+                <Label text="Name:" />
+               <TextField
+                    fx:id="nameSearchField"
+                    promptText="Enter name"
+                    onAction="#searchByName"
+                />
+                <Button text="Search" onAction="#searchByName"/>
+                <Button fx:id="showAllButton" onAction="#showAllEmployees" text="Show All" />
+                <Button fx:id="addButton" onAction="#OpenAddEmployee" text="ADD" />
+            </HBox>
+
+
+
+            <TableView fx:id="employeesTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="idColumn" text="ID" />
+                    <TableColumn fx:id="nameColumn" text="Name" />
+                    <TableColumn fx:id="imageColumn" text="Image" />
+
+                    <TableColumn fx:id="roleColumn" text="Role" />
+                    <TableColumn fx:id="phoneColumn" text="Phone" />
+                    <TableColumn fx:id="emailColumn" text="Email" />
+                    <TableColumn fx:id="hireDateColumn" text="Hire Date" />
+                    <TableColumn fx:id="salaryColumn" text="Salary" />
+                    <TableColumn fx:id="statusColumn" text="Status" />
+                    <TableColumn fx:id="userColumn" text="User" />
+                    <TableColumn fx:id="passwordColumn" text="Password" />
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+
+    <!-- ===== BOTTOM ===== -->
+    <bottom>
+        <HBox alignment="CENTER" spacing="20">
+            <Button onAction="#OpenViewEmployee" text="VIEW" />
+            <Button onAction="#OpenUpdateEmployee" text="UPDATE" />
+            <Button onAction="#DeleteEmployee" text="DELETE" />
+        </HBox>
+    </bottom>
+
+</BorderPane>

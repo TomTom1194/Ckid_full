@@ -44,7 +44,7 @@
                 <Button fx:id="btnMenu" onAction="#openMenu" styleClass="btnsidebar" text="Menu" />
                 <Button fx:id="btnEmployees" onAction="#openEmployees" styleClass="btnsidebar" text="Employees" />
                 <Button fx:id="btnIngredients" onAction="#openIngredients" styleClass="btnsidebar" text="Ingredients" />
-                <Button fx:id="btnSalary" onAction="#openSalary" styleClass="btnsidebar" text="Employee Salary" />
+                <!--<Button fx:id="btnSalary" onAction="#openSalary" styleClass="btnsidebar" text="Employee Salary" />-->
                 <Button fx:id="btnCustomers" onAction="#openCustomers" styleClass="btnsidebar" text="Customers" />
                 <Button fx:id="btnVouchers" onAction="#openVouchers" styleClass="btnsidebar" text="Vouchers" />
                 <Button fx:id="btnCalculating" onAction="#openCalculating" styleClass="btnsidebar" text="Calculating" />

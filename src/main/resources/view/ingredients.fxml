@@ -1,14 +1,75 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.DatePicker?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
-<AnchorPane id="AnchorPane" prefHeight="400.0" prefWidth="600.0" styleClass="mainFxmlClass" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/25" fx:controller="com.ckid.IngredientsController">
-    <stylesheets>
-        <URL value="@/styles/ingredients.css" />
-    </stylesheets>
-   <children>
-      <Label layoutX="209.0" layoutY="121.0" text="Ingredients" />
-   </children>
-</AnchorPane>
+<BorderPane prefHeight="479.0" prefWidth="1009.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ckid.IngredientsController">
+
+    <!-- ===== TOP ===== -->
+    <top>
+        <HBox alignment="CENTER" prefHeight="50">
+            <Label text="Ingredient">
+                <font>
+                    <Font size="24" />
+                </font>
+            </Label>
+        </HBox>
+    </top>
+
+    <!-- ===== CENTER ===== -->
+    <center>
+        <VBox spacing="10">
+            <padding>
+                <Insets bottom="10" left="10" right="10" top="10" />
+            </padding>
+
+            <HBox spacing="10">
+                <Label text="From date:" />
+                <DatePicker />
+                <Label text="To date:" />
+                <DatePicker />
+                <Button text="Search" />
+            </HBox>
+
+            <TableView fx:id="tblIngredients" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="colId" text="ID" />
+                    <TableColumn fx:id="colName" prefWidth="172.79998779296875" text="Name" />
+                    <TableColumn fx:id="colUnit" prefWidth="81.60003662109375" text="Unit" />
+                    <TableColumn fx:id="colPrice" prefWidth="95.199951171875" text="Unit Price" />
+                    <TableColumn fx:id="colSupplier" prefWidth="162.39996337890625" text="Supplier" />
+                    <TableColumn fx:id="colExpiry" prefWidth="130.39996337890625" text="Expiry Date" />
+                    <TableColumn fx:id="colSafety" prefWidth="135.99993896484375" text="Safety Stock" />
+               <TableColumn fx:id="colStock" text="Stock"/>
+
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+
+    <!-- ===== BOTTOM ===== -->
+    <bottom>
+        <HBox alignment="CENTER" spacing="20">
+            <padding>
+                <Insets bottom="10" left="10" right="10" top="10" />
+            </padding>
+
+            <Button fx:id="btnAdd" onAction="#handleAdd" text="Add" />
+            <Button onAction="#handleEdit" text="Edit" />
+         <!--<Button mnemonicParsing="false" onAction="#handleDelete" text="Delete" />-->
+         <Button mnemonicParsing="false" onAction="#handleView" text="View" />
+            <Button mnemonicParsing="false" onAction="#handleImport" text="Import" />
+            <Button mnemonicParsing="false" onAction="#handleExport" text="Export" />
+            <Button mnemonicParsing="false" onAction="#handleHistory" text="History" />
+        </HBox>
+    </bottom>
+
+</BorderPane>

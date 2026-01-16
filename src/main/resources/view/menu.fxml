@@ -1,14 +1,92 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
 <?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.control.ScrollPane?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
 
-<AnchorPane id="AnchorPane" prefHeight="400.0" prefWidth="600.0" styleClass="mainFxmlClass" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/25" fx:controller="com.ckid.MenuController">
+<BorderPane id="AnchorPane" prefHeight="400.0" prefWidth="600.0" styleClass="mainFxmlClass" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ckid.MenuController">
     <stylesheets>
         <URL value="@/styles/menu.css" />
     </stylesheets>
-   <children>
-      <Label layoutX="264.0" layoutY="126.0" text="Menu" />
-   </children>
-</AnchorPane>
+    <children>
+        <Label layoutX="264.0" layoutY="126.0" text="Menu" />
+    </children>
+    <top>
+        <VBox alignment="TOP_CENTER" prefHeight="57.0" prefWidth="400.0">
+            <Label prefHeight="48.0" prefWidth="68.0" styleClass="menu" text="Menu" BorderPane.alignment="CENTER">
+                <font>
+                    <Font name="Arial Bold" size="17.0" />
+                </font>
+                <VBox.margin>
+                    <Insets bottom="8.0" />
+                </VBox.margin>
+            </Label>
+            <HBox prefHeight="100.0" prefWidth="200.0">
+                <children>
+                    <TextField prefHeight="26.0" prefWidth="147.0" promptText="search product....">
+                        <HBox.margin>
+                            <Insets bottom="12.0" left="16.0" />
+                        </HBox.margin>
+                    </TextField>
+               <Region prefHeight="38.0" prefWidth="242.0" HBox.hgrow="ALWAYS" />
+               <Button fx:id="btnAdd" mnemonicParsing="false" onAction="#onAdd" prefHeight="26.0" prefWidth="160.0" text="+ Create New Product">
+                  <HBox.margin>
+                     <Insets right="12.0" />
+                  </HBox.margin></Button>
+                </children>
+            </HBox>
+        </VBox>
+      
+    </top>
+    <center>
+        <ScrollPane fitToWidth="true" pannable="true">
+            <content>
+                <FlowPane fx:id="fpProducts" hgap="12" prefWrapLength="780" vgap="12">
+                    <padding>
+                        <Insets bottom="12" left="12" right="12" top="12" />
+                    </padding>
+                </FlowPane>
+            </content>
+        </ScrollPane>
+    </center>
+    
+    <bottom>
+        <HBox fx:id="menuCart" alignment="CENTER_LEFT" managed="false" prefHeight="55.0" prefWidth="600.0" spacing="12.0" visible="false" BorderPane.alignment="TOP_LEFT">
+         <HBox alignment="CENTER_LEFT" prefHeight="55.0" prefWidth="140.0">
+            <children>
+               <Label text="Quantity:">
+                  <HBox.margin>
+                     <Insets left="12.0" right="12.0" />
+                  </HBox.margin>
+               </Label>
+               <Label fx:id="lblquantity" text="0" />
+            </children>
+         </HBox>
+         <HBox alignment="CENTER_LEFT" layoutX="10.0" layoutY="10.0" prefHeight="55.0" prefWidth="188.0">
+            <children>
+               <Label text="Total Amount">
+                  <HBox.margin>
+                     <Insets right="12.0" />
+                  </HBox.margin>
+               </Label>
+               <Label fx:id="lbltotal" text="0" />
+            </children>
+         </HBox>
+         <Region prefHeight="55.0" prefWidth="125.0" HBox.hgrow="ALWAYS" />
+            <Button fx:id="btnDetail" onAction="#onViewDetail" prefHeight="38.0" prefWidth="78.0" text="View Detail" />
+         <Button fx:id="btnCancel" layoutX="210.0" layoutY="10.0" onAction="#onCancel" prefHeight="37.0" prefWidth="84.0" text="Cancel" />
+         <BorderPane.margin>
+            <Insets right="12.0" />
+         </BorderPane.margin>
+        </HBox>
+    </bottom>
+</BorderPane>

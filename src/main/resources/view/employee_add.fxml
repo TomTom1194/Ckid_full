@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane
+        xmlns="http://javafx.com/javafx/25"
+        xmlns:fx="http://javafx.com/fxml/1"
+        fx:controller="com.ckid.EmployeesADDController"
+        prefHeight="540.0" prefWidth="640.0">
+
+    <!-- ===== TOP ===== -->
+    <top>
+        <Label text="EMPLOYEE ADD" alignment="CENTER" prefHeight="40">
+            <font>
+                <Font name="System Bold" size="20"/>
+            </font>
+        </Label>
+    </top>
+
+    <!-- ===== CENTER ===== -->
+    <center>
+        <VBox spacing="15">
+            <padding>
+                <Insets top="15" right="20" bottom="15" left="20"/>
+            </padding>
+
+            <!-- BASIC INFO -->
+            <VBox spacing="10">
+                <HBox spacing="10">
+                    <Label prefWidth="120" text="ID"/>
+                    <TextField fx:id="idField" prefWidth="260" />
+                </HBox>
+
+                <HBox spacing="10">
+                    <Label prefWidth="120" text="Name"/>
+                    <TextField fx:id="nameField" prefWidth="260"/>
+                </HBox>
+
+                <HBox spacing="10">
+                    <Label prefWidth="120" text="Role"/>
+                    <ComboBox fx:id="roleComboBox" prefWidth="260"/>
+                </HBox>
+
+                <HBox spacing="10">
+                    <Label prefWidth="120" text="Status"/>
+                    <ComboBox fx:id="statusComboBox" prefWidth="260"/>
+                </HBox>
+
+                <HBox spacing="10">
+                    <Label prefWidth="120" text="Phone"/>
+                    <TextField fx:id="phoneField" prefWidth="260"/>
+                </HBox>
+
+                <HBox spacing="10">
+                    <Label prefWidth="120" text="Email"/>
+                    <TextField fx:id="emailField" prefWidth="260"/>
+                </HBox>
+
+                <HBox spacing="10">
+                    <Label prefWidth="120" text="Hire Date"/>
+                    <DatePicker fx:id="hireDatePicker" prefWidth="260"/>
+                </HBox>
+
+                <HBox spacing="10">
+                    <Label prefWidth="120" text="Base Salary"/>
+                    <TextField fx:id="salaryField" prefWidth="260"/>
+                </HBox>
+                <HBox spacing="10">
+                    <Label prefWidth="120" text="User"/>
+                    <TextField fx:id="userField" prefWidth="260"/>
+                </HBox>
+
+                <HBox spacing="10">
+                    <Label prefWidth="120" text="Password"/>
+                    <PasswordField fx:id="passwordField" prefWidth="260"/>
+                    <Button text="👁" onAction="#togglePassword"/>
+                </HBox>
+                <TextField fx:id="passwordTextField" prefWidth="230" visible="false"/>
+            </VBox>
+
+            <Separator/>
+
+<!--             SALARY INFO 
+            <Label text="Salary Information">
+                <font>
+                    <Font name="System Bold" size="14"/>
+                </font>
+            </Label>
+
+            <VBox spacing="10">
+                <HBox spacing="10">
+                    <Label prefWidth="180" text="Last Month Salary"/>
+                    <TextField fx:id="lastMonthSalaryField" prefWidth="200" disable="true"/>
+                </HBox>
+
+                <HBox spacing="10">
+                    <Label prefWidth="180" text="Current Salary"/>
+                    <TextField fx:id="currentSalaryField" prefWidth="200" disable="true"/>
+                </HBox>
+
+                <HBox spacing="10">
+                    <Label prefWidth="180" text="View Salary by Month"/>
+                    <ComboBox fx:id="salaryMonthComboBox" prefWidth="200"/>
+                </HBox>
+            </VBox>-->
+        </VBox>
+    </center>
+
+    <!-- ===== LEFT (IMAGE) ===== -->
+    <left>
+        <VBox alignment="CENTER" spacing="10" prefWidth="260">
+            <padding>
+                <Insets top="20" left="15" right="10" bottom="15"/>
+            </padding>
+
+            <ImageView fx:id="employeeImageView"
+                       fitHeight="240"
+                       fitWidth="200"
+                       preserveRatio="true"
+                       style="-fx-border-color: gray; -fx-border-width: 1;"/>
+
+            <Button text="Choose Image" onAction="#ChooseImage"/>
+        </VBox>
+    </left>
+
+    <!-- ===== BOTTOM ===== -->
+    <bottom>
+        <HBox alignment="CENTER_RIGHT" spacing="20">
+            <padding>
+                <Insets bottom="15" left="25" right="25" top="10"/>
+            </padding>
+
+            <Button text="ADD" prefWidth="110" onAction="#SaveEmployee"/>
+            <Button text="CLOSE" prefWidth="110" onAction="#Close"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

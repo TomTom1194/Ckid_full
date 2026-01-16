@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane prefHeight="480.0" prefWidth="900.0"
+            xmlns="http://javafx.com/javafx/25"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.ckid.SalaryController">
+
+    <!-- ===== TOP ===== -->
+    <top>
+        <HBox alignment="CENTER" prefHeight="46.0" spacing="10">
+            <Region HBox.hgrow="ALWAYS"/>
+            <Label text="PAYROLL">
+                <font>
+                    <Font name="System Bold" size="22.0"/>
+                </font>
+            </Label>
+            <Region HBox.hgrow="ALWAYS"/>
+            
+        </HBox>
+    </top>
+
+    <!-- ===== CENTER ===== -->
+    <center>
+        <VBox spacing="10">
+            <HBox spacing="10">
+                <Label text="Month:"/>
+                <DatePicker fx:id="monthPicker"/>
+                <Button text="Search" onAction="#searchByMonth"/>
+                <Button text="Show All" onAction="#showAll"/>
+            </HBox>
+
+            <TableView fx:id="payrollTable" VBox.vgrow="ALWAYS">
+                <columns>
+                    <TableColumn fx:id="idColumn" text="ID" prefWidth="50"/>
+                    <TableColumn fx:id="employeeIdColumn" text="Employee ID" prefWidth="120"/>
+                    <TableColumn fx:id="monthYearColumn" text="Month" prefWidth="100"/>
+                    <TableColumn fx:id="baseSalaryColumn" text="Base Salary" prefWidth="120"/>
+                    <TableColumn fx:id="totalHoursColumn" text="Total Hours" prefWidth="100"/>
+                    <TableColumn fx:id="overtimeColumn" text="Overtime" prefWidth="100"/>
+                    <TableColumn fx:id="bonusColumn" text="Bonus" prefWidth="100"/>
+                    <TableColumn fx:id="deductionsColumn" text="Deductions" prefWidth="100"/>
+                    <TableColumn fx:id="finalSalaryColumn" text="Final Salary" prefWidth="130"/>
+                    <TableColumn fx:id="generatedDateColumn" text="Generated Date" prefWidth="130"/>
+                </columns>
+            </TableView>
+        </VBox>
+    </center>
+
+    <bottom>
+        <HBox alignment="CENTER" spacing="20" prefHeight="60">
+<!--                <Button text="APPLY DEDUCTION" onAction="#applyDeduction"/>-->
+                <!--<Button text="INSERT" onAction="#chotLuong"/>-->
+
+        </HBox>
+    </bottom>
+</BorderPane>

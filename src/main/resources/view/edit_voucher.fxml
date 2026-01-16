@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+
+<VBox xmlns:fx="http://javafx.com/fxml"
+      fx:controller="com.ckid.EditVoucherController"
+      spacing="12">
+
+    
+    <padding>
+        <Insets top="20" right="20" bottom="20" left="20"/>
+    </padding>
+
+    <Label text="EDIT VOUCHER" style="-fx-font-size: 18px;"/>
+
+    <TextField fx:id="txtCode"
+               promptText="Voucher Code"
+               disable="true"/>
+
+    <TextField fx:id="txtDescription"
+               promptText="Description"/>
+
+    <ComboBox fx:id="cboType"/>
+
+    <TextField fx:id="txtDiscount"
+               promptText="Discount Value"/>
+
+    <TextField fx:id="txtMinOrder"
+               promptText="Min Order Value"/>
+
+    <DatePicker fx:id="dpStart"/>
+    <DatePicker fx:id="dpEnd"/>
+
+    <HBox spacing="10">
+        <Button text="Update" onAction="#handleUpdate"/>
+        <Button text="Cancel" onAction="#handleCancel"/>
+    </HBox>
+
+</VBox>

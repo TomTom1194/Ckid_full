@@ -1,0 +1,14 @@
+.btn {
+    -fx-background-color: #90CAF9;   
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10;
+}
+
+.btn:hover {
+    -fx-background-color: #64B5F6;
+}
+
+.btn:pressed {
+    -fx-background-color: #42A5F5;
+}

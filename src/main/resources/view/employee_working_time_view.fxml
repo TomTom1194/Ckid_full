@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane prefHeight="576.0" prefWidth="600.0"
+            xmlns="http://javafx.com/javafx/25"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.ckid.EmployeesWorkingTimeViewController">
+
+    <!-- ===== TITLE ===== -->
+    <top>
+        <Label prefHeight="30"
+               text="EMPLOYEE WORKING TIME"
+               BorderPane.alignment="CENTER">
+            <font>
+                <Font name="System Bold" size="20"/>
+            </font>
+        </Label>
+    </top>
+
+    <!-- ===== CENTER ===== -->
+    <center>
+        <VBox prefWidth="360" spacing="15">
+            <padding>
+                <Insets bottom="15" left="10" right="20" top="15"/>
+            </padding>
+
+            <!-- ===== WORKING TIME INFO (D6) ===== -->
+            <VBox spacing="10">
+
+                <HBox spacing="10">
+                    <Label prefWidth="120" text="ID"/>
+                    <Label fx:id="idField" prefWidth="260"/>
+                </HBox>
+
+                <HBox spacing="10">
+                    <Label prefWidth="120" text="Employee ID"/>
+                    <Label fx:id="employeeIdField" prefWidth="260"/>
+                </HBox>
+
+                <HBox spacing="10">
+                    <Label prefWidth="120" text="Name"/>
+                    <Label fx:id="nameField" prefWidth="260"/>
+                </HBox>
+
+                <HBox spacing="10">
+                    <Label prefWidth="120" text="Work Date"/>
+                    <Label fx:id="dateField" prefWidth="260"/>
+                </HBox>
+
+                <HBox spacing="10">
+                    <Label prefWidth="120" text="Check In Time"/>
+                    <Label fx:id="checkInTimeField" prefWidth="260"/>
+                </HBox>
+
+                <HBox spacing="10">
+                    <Label prefWidth="120" text="Check Out Time"/>
+                    <Label fx:id="checkOutTimeField" prefWidth="260"/>
+                </HBox>
+
+                <HBox spacing="10">
+                    <Label prefWidth="120" text="Total Hours"/>
+                    <Label fx:id="totalHoursField" prefWidth="260"/>
+                </HBox>
+
+            </VBox>
+        </VBox>
+    </center>
+
+    <!-- ===== BOTTOM ===== -->
+    <bottom>
+        <HBox alignment="CENTER_RIGHT" spacing="20">
+            <padding>
+                <Insets right="20" bottom="15"/>
+            </padding>
+            <Button text="CLOSE"
+                    prefWidth="110"
+                    onAction="#handleClose"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

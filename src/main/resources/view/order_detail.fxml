@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+
+<AnchorPane id="AnchorPane" prefHeight="350.0" prefWidth="600.0" styleClass="mainFxmlClass" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ckid.Order_detailController">
+    <stylesheets>
+        <URL value="@/styles/order_detail.css" />
+    </stylesheets>
+    <children>
+        <VBox layoutX="21.0" layoutY="21.0" prefHeight="282.0" prefWidth="539.0">
+            <children>
+                <HBox alignment="CENTER_LEFT" prefHeight="27.0" prefWidth="539.0" spacing="12.0">
+                    <children>
+                        <Label text="Order id: " />
+                        <Label fx:id="lblOrderId" text="1001" />
+                    </children>
+                    <VBox.margin>
+                        <Insets bottom="4.0" />
+                    </VBox.margin>
+                </HBox>
+                <HBox alignment="CENTER_LEFT" layoutX="10.0" layoutY="10.0" prefHeight="27.0" prefWidth="539.0" spacing="12.0">
+                    <children>
+                        <Label text="Date" />
+                        <Label fx:id="lblOrderDate" text="22/12/2025" />
+                    </children>
+                    <VBox.margin>
+                        <Insets bottom="4.0" />
+                    </VBox.margin>
+                </HBox>
+            <HBox alignment="CENTER_LEFT" layoutX="10.0" layoutY="35.0" prefHeight="27.0" prefWidth="539.0" spacing="12.0">
+               <children>
+                  <Label text="Discount" />
+                  <Label fx:id="lblDiscount" text="10" />
+               </children>
+               <VBox.margin>
+                  <Insets bottom="4.0" />
+               </VBox.margin>
+            </HBox>
+                <TableView fx:id="tbItems" prefHeight="200.0" prefWidth="200.0">
+                    <columns>
+                        <TableColumn fx:id="colProductId" prefWidth="75.0" text="product_id" />
+                        <TableColumn fx:id="colName" prefWidth="115.0" text="name" />
+                        <TableColumn fx:id="colSize" prefWidth="55.0" text="size" />
+                        <TableColumn fx:id="colUnitPrice" prefWidth="102.0" text="unit_price" />
+                        <TableColumn fx:id="colQuantity" prefWidth="103.0" text="quantity" />
+                    </columns>
+                </TableView>
+                <HBox prefHeight="23.0" prefWidth="539.0">
+                    <children>
+                        <Region prefHeight="17.0" prefWidth="395.0" />
+                        <Label text="Total: " />
+                        <Label fx:id="lblTotal" text="10000">
+                            <HBox.margin>
+                                <Insets left="12.0" />
+                            </HBox.margin>
+                        </Label>
+                    </children>
+                    <VBox.margin>
+                        <Insets top="12.0" />
+                    </VBox.margin>
+                </HBox>
+            </children>
+        </VBox>
+        <Button layoutX="493.0" layoutY="310.0" mnemonicParsing="false" onAction="#close" prefHeight="26.0" prefWidth="67.0" text="Close" />
+    </children>
+</AnchorPane>

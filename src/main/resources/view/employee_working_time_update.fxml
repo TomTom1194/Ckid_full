@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="300.0" prefWidth="350"
+            xmlns="http://javafx.com/javafx/25"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.ckid.EmployeesWorkingTimeUpdateController">
+
+    <VBox spacing="15" alignment="CENTER"
+          AnchorPane.topAnchor="20"
+          AnchorPane.leftAnchor="20"
+          AnchorPane.rightAnchor="20">
+
+        <Label text="UPDATE WORKING TIME">
+            <font>
+                <Font size="18"/>
+            </font>
+        </Label>
+
+        <GridPane hgap="10" vgap="10">
+
+            <!-- ROW 0 -->
+            <Label text="Employee:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <Label fx:id="nameLabel" GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+            <!-- ROW 1 -->
+            <Label text="Work Date:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <DatePicker fx:id="datePicker" GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+            <!-- ROW 2 -->
+            <Label text="Check In:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <TextField fx:id="checkInField" promptText="HH:mm"
+                       GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+
+            <!-- ROW 3 -->
+            <Label text="Check Out:" GridPane.rowIndex="3" GridPane.columnIndex="0"/>
+            <TextField fx:id="checkOutField" promptText="HH:mm"
+                       GridPane.rowIndex="3" GridPane.columnIndex="1"/>
+        </GridPane>
+
+        <HBox spacing="15">
+            <Button text="Update" onAction="#handleUpdate"/>
+            <Button text="Close" onAction="#handleClose"/>
+        </HBox>
+
+        <Label fx:id="errorLabel" textFill="RED"/>
+
+    </VBox>
+</AnchorPane>

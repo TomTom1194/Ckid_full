@@ -1,14 +1,74 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import java.net.URL?>
-<?import javafx.scene.control.Label?>
-<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
 
-<AnchorPane id="AnchorPane" prefHeight="400.0" prefWidth="600.0" styleClass="mainFxmlClass" xmlns:fx="http://javafx.com/fxml/1" xmlns="http://javafx.com/javafx/25" fx:controller="com.ckid.VouchersController">
-    <stylesheets>
-        <URL value="@/styles/vouchers.css" />
-    </stylesheets>
-   <children>
-      <Label layoutX="220.0" layoutY="130.0" text="Vouchers" />
-   </children>
-</AnchorPane>
+<BorderPane xmlns="http://javafx.com/javafx/25"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.ckid.VouchersController">
+
+    <!-- TOP -->
+    <top>
+        <VBox spacing="10">
+            <HBox alignment="CENTER_LEFT" spacing="20">
+                <padding>
+                    <Insets top="10" bottom="5" left="10" right="10"/>
+                </padding>
+
+                <Label text="Vouchers Management"
+                       style="-fx-font-size:24px; -fx-font-weight:bold;"/>
+
+                <Region HBox.hgrow="ALWAYS"/>
+
+                <Button fx:id="btnAdd"
+                        text="Add New"
+                        onAction="#handleAdd"
+                        style="-fx-font-size:14px; -fx-font-weight:bold;"/>
+            </HBox>
+
+            <HBox spacing="10">
+                <padding>
+                    <Insets left="10" right="10" bottom="5"/>
+                </padding>
+
+                <Label text="Search:"/>
+                <TextField fx:id="txtSearch"
+                           promptText="Search by ID, Code, Type..."
+                           prefWidth="400"/>
+            </HBox>
+        </VBox>
+    </top>
+
+    <!-- CENTER -->
+    <center>
+        <TableView fx:id="tblVoucher">
+            <columns>
+                <TableColumn fx:id="colId" text="ID" prefWidth="60"/>
+                <TableColumn fx:id="colCode" text="Code" prefWidth="120"/>
+                <TableColumn fx:id="colDiscountType" text="Type" prefWidth="120"/>
+                <TableColumn fx:id="colDiscountValue" text="Value" prefWidth="100"/>
+                <TableColumn fx:id="colStartDate" text="Start Date" prefWidth="150"/>
+                <TableColumn fx:id="colEndDate" text="End Date" prefWidth="150"/>
+            </columns>
+        </TableView>
+    </center>
+
+    <!-- BOTTOM -->
+    <bottom>
+        <HBox alignment="CENTER" spacing="10">
+            <padding>
+                <Insets top="10" bottom="10" left="10" right="10"/>
+            </padding>
+
+            <Button fx:id="btnView"
+                    text="View Detail"
+                    onAction="#handleViewDetail"/>
+
+            <Button fx:id="btnDelete"
+                    text="Delete"
+                    onAction="#handleDelete"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

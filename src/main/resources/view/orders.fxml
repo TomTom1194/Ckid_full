@@ -1,53 +1,84 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
 <?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
 <?import javafx.scene.control.DatePicker?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
-<?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane id="AnchorPane" prefHeight="400.0" prefWidth="889.0" styleClass="mainFxmlClass" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ckid.OrdersController">
+<BorderPane id="AnchorPane" prefHeight="395.0" prefWidth="821.0" styleClass="mainFxmlClass" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ckid.OrdersController">
     <stylesheets>
         <URL value="@/styles/orders.css" />
     </stylesheets>
     <top>
-        <Label text="Order List" textAlignment="CENTER" BorderPane.alignment="CENTER">
+        <Label prefHeight="37.0" prefWidth="92.0" text="Order List" textAlignment="CENTER" BorderPane.alignment="CENTER">
             <font>
-                <Font size="17.0" />
+                <Font name="Arial Bold" size="17.0" />
             </font>
         </Label>
     </top>
     <center>
-        <AnchorPane>
+        <VBox>
+            <HBox alignment="CENTER_LEFT" spacing="12.0" styleClass="date_pk">
+                <Label text="From" />
+                <DatePicker fx:id="dpOrderDate_from" layoutX="14.0" layoutY="1.0" />
+                <Label text="to" />
+                <DatePicker fx:id="dpOrderDate_to" layoutX="14.0" layoutY="1.0" />
+            <padding>
+               <Insets left="12.0" />
+            </padding>
+            <VBox.margin>
+               <Insets bottom="12.0" />
+            </VBox.margin>
+            </HBox>
+            <TableView fx:id="tbOrders" layoutY="36.0" onMouseClicked="#onSelected" prefHeight="300.0" prefWidth="815.0" BorderPane.alignment="CENTER">
+                <columns>
+                    <TableColumn fx:id="col_orderid" prefWidth="75.0" text="order_id" />
+                    <TableColumn fx:id="col_customerid" prefWidth="93.0" text="customer_id" />
+                    <TableColumn fx:id="col_employee_id" prefWidth="93.0" text="employee_id" />
+                    <TableColumn fx:id="col_order_date" prefWidth="93.0" text="order_date" />
+                    <TableColumn fx:id="col_vouchercode" prefWidth="112.0" text="voucher_code" />
+                    <TableColumn fx:id="col_discountvalue" prefWidth="116.0" text="discount_value" />
+                    <TableColumn fx:id="col_totalamount" prefWidth="116.0" text="total_amount" />
+                    <TableColumn fx:id="col_paymentmethod" prefWidth="122.0" text="payment_method" />
+                </columns>
+            </TableView>
+         <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" spacing="12.0">
             <children>
-                <TableView fx:id="tbOrders" layoutY="36.0" prefHeight="300.0" prefWidth="848.0" BorderPane.alignment="CENTER">
-            <columns>
-                <TableColumn fx:id="col_orderid" prefWidth="75.0" text="order_id" />
-                <TableColumn fx:id="col_customerid" prefWidth="93.0" text="customer_id" />
-            <TableColumn fx:id="col_employee_id" prefWidth="93.0" text="employee_id" />
-            <TableColumn fx:id="col_order_date" prefWidth="93.0" text="order_date" />
-            <TableColumn fx:id="col_vouchercode" prefWidth="112.0" text="voucher_code" />
-            <TableColumn fx:id="col_discountvalue" prefWidth="116.0" text="discount_value" />
-                  <TableColumn fx:id="col_totalamount" prefWidth="116.0" text="total_amount" />
-                  <TableColumn fx:id="col_paymentmethod" prefWidth="116.0" text="payment_method" />
-            </columns>
-        </TableView>
-            <DatePicker fx:id="dpOrderDate" layoutX="14.0" layoutY="1.0" />
+                   <Label fx:id="lblPage" prefHeight="40.0" prefWidth="108.0" text="Trang 1/10" />
+               <Label fx:id="lalTotal" prefHeight="28.0" prefWidth="200.0" text="Tổng: 0 đơn" />
             </children>
-        </AnchorPane>
+            <VBox.margin>
+               <Insets left="16.0" />
+            </VBox.margin>
+         </HBox>
+        </VBox> 
+        
         
     </center>
     <bottom>
-        <HBox alignment="CENTER_LEFT" spacing="10" styleClass="header">
-            <children>
-                <Label fx:id="lalTotal" prefHeight="28.0" prefWidth="66.0" text="Tổng: 0 đơn" />
-                <Label fx:id="lblPage" prefHeight="29.0" prefWidth="58.0" text="Trang 1/10" />
-            </children>
-        </HBox>
-    </bottom>
+    <HBox alignment="CENTER_LEFT" prefHeight="41.0" prefWidth="821.0" spacing="12.0" styleClass="header" BorderPane.alignment="CENTER">
+        <children>
+            <Label fx:id="lblorderID" prefHeight="17.0" prefWidth="119.0" text="order_id:" />
+            <Label fx:id="lblTotalamount" layoutX="34.0" layoutY="22.0" prefHeight="17.0" prefWidth="126.0" text="Total amount" />
+            <Region HBox.hgrow="ALWAYS" />
+            <Button mnemonicParsing="false" onAction="#ViewDetail" prefHeight="26.0" prefWidth="108.0" text="View Detail" />
+        </children>
+         <BorderPane.margin>
+            <Insets />
+         </BorderPane.margin>
+         <padding>
+            <Insets bottom="28.0" left="24.0" />
+         </padding>
+    </HBox>
+</bottom>
+
    
 </BorderPane>

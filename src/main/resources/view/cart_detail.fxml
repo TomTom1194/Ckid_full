@@ -1,0 +1,82 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import java.net.URL?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane id="AnchorPane" prefHeight="400.0" prefWidth="600.0" styleClass="mainFxmlClass" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ckid.Cart_detailController">
+    <stylesheets>
+        <URL value="@/styles/cart_detail.css" />
+    </stylesheets>
+    <children>
+        <VBox layoutX="31.0" layoutY="53.0" prefHeight="282.0" prefWidth="539.0" spacing="8.0">
+            <children>
+                <HBox alignment="CENTER_LEFT" prefHeight="28.0" prefWidth="539.0" spacing="12.0">
+                    <children>
+                        <Label text="Customer Number :" />
+                        <TextField fx:id="tfCusPhone" prefHeight="26.0" prefWidth="149.0" />
+                    </children>
+                </HBox>
+                <HBox alignment="CENTER_LEFT" layoutX="10.0" layoutY="10.0" prefHeight="28.0" prefWidth="539.0" spacing="12.0">
+                    <children>
+                        <Label prefHeight="17.0" prefWidth="105.0" text="Voucher Code: " />
+                        <ComboBox fx:id="cbVoucher" prefHeight="17.0" prefWidth="151.0" />
+                    </children>
+                </HBox>
+                <HBox alignment="CENTER_LEFT" layoutX="10.0" layoutY="44.0" prefHeight="28.0" prefWidth="539.0" spacing="12.0">
+                    <children>
+                        <Label prefHeight="17.0" prefWidth="105.0" text="Payment Method" />
+                        <ComboBox fx:id="cbPayment" prefHeight="17.0" prefWidth="151.0" />
+                    </children>
+                </HBox>
+                <TableView fx:id="tbItems" onMouseClicked="#onSelect" prefHeight="143.0" prefWidth="564.0">
+                    <columns>
+                        <TableColumn fx:id="colProductId" prefWidth="75.0" text="product_id" />
+                        <TableColumn fx:id="colName" prefWidth="115.0" text="name" />
+                        <TableColumn fx:id="colSize" prefWidth="55.0" text="size" />
+                        <TableColumn fx:id="colUnitPrice" prefWidth="102.0" text="unit_price" />
+                        <TableColumn fx:id="colQuantity" prefWidth="95.0" text="quantity" />
+                        <TableColumn fx:id="colAction" prefWidth="95.0" text="action" />
+                    </columns>
+                </TableView>
+                <HBox prefHeight="23.0" prefWidth="539.0">
+                    <children>
+                        <Label prefHeight="17.0" prefWidth="102.0" text="Discount Value:" />
+                        <Label fx:id="lblDiscount" layoutX="10.0" layoutY="10.0" prefHeight="17.0" prefWidth="185.0" text="10" />
+                        <Label prefHeight="17.0" prefWidth="88.0" text="Total Amount: " />
+                        <Label fx:id="lblTotal" prefHeight="17.0" prefWidth="166.0" text="10000">
+                            <HBox.margin>
+                                <Insets left="12.0" />
+                            </HBox.margin>
+                        </Label>
+                    </children>
+                    <VBox.margin>
+                        <Insets top="12.0" />
+                    </VBox.margin>
+                </HBox>
+            </children>
+        </VBox>
+        <Button fx:id="btnClose" layoutX="503.0" layoutY="347.0" mnemonicParsing="false" onAction="#close" prefHeight="26.0" prefWidth="67.0" text="Close" />
+        <Label layoutX="31.0" layoutY="14.0" text="Cart">
+            <font>
+                <Font name="System Bold" size="17.0" />
+            </font>
+        </Label>
+        <Button fx:id="btnConfirm" layoutX="425.0" layoutY="347.0" mnemonicParsing="false" onAction="#onConfirm" text="Confirm" />
+        <HBox layoutX="31.0" layoutY="344.0" prefHeight="26.0" prefWidth="200.0">
+            <children>
+                <Label prefHeight="17.0" prefWidth="101.0" text="Total items: " />
+                <Label fx:id="lblQty" layoutX="10.0" layoutY="10.0" prefHeight="17.0" prefWidth="96.0" text="1" />
+            </children>
+        </HBox>
+    </children>
+</AnchorPane>

@@ -1,0 +1,26 @@
+
+.product-card {
+    -fx-background-color: white;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-background-insets: 0;
+    -fx-border-color: #e5e7eb;
+    -fx-border-width: 1;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.12), 8, 0.2, 0, 2);
+}
+
+
+#btnAdd {
+    -fx-background-color: #90CAF9;   
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10;
+}
+
+#btnAdd:hover {
+    -fx-background-color: #64B5F6;
+}
+
+#btnAdd:pressed {
+    -fx-background-color: #42A5F5;
+}

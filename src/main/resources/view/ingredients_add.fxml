@@ -1,0 +1,86 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.DatePicker?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane prefHeight="520.0" prefWidth="640.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ckid.IngredientsAddController">
+
+    <!-- ===== TOP ===== -->
+    <top>
+        <Label alignment="CENTER" prefHeight="40" text="INGREDIENT ADD">
+            <font>
+                <Font name="System Bold" size="20" />
+            </font>
+        </Label>
+    </top>
+
+    <!-- ===== CENTER ===== -->
+    <center>
+        <VBox spacing="15">
+            <padding>
+                <Insets bottom="15" left="20" right="20" top="15" />
+            </padding>
+
+            <VBox spacing="10">
+
+                <HBox spacing="10">
+                    <Label prefWidth="120" text="Ingredient ID" />
+                    <TextField fx:id="txtId" prefWidth="260" />
+                </HBox>
+
+                <HBox spacing="10">
+                    <Label prefWidth="120" text="Name" />
+                    <TextField fx:id="txtName" prefWidth="260" />
+                </HBox>
+
+                <HBox spacing="10">
+                    <Label prefWidth="120" text="Unit" />
+                    <ComboBox fx:id="txtUnit" prefWidth="260" />
+                </HBox>
+
+                <HBox spacing="10">
+                    <Label prefWidth="120" text="Unit Price" />
+                    <TextField fx:id="txtPrice" prefWidth="260" />
+                </HBox>
+
+                <HBox spacing="10">
+                    <Label prefWidth="120" text="Supplier" />
+                    <TextField fx:id="txtSupplier" prefWidth="260" />
+                </HBox>
+
+                <HBox spacing="10">
+                    <Label prefWidth="120" text="Expiry Date" />
+                    <DatePicker fx:id="dpExpiry" prefWidth="260" />
+                </HBox>
+
+                <HBox spacing="10">
+                    <Label prefWidth="120" text="Safety Stock" />
+                    <TextField fx:id="txtSafety" prefWidth="260" />
+                </HBox>
+
+            </VBox>
+        </VBox>
+    </center>
+
+    <!-- ===== BOTTOM ===== -->
+    <bottom>
+        <HBox alignment="CENTER_RIGHT" spacing="20">
+            <padding>
+                <Insets bottom="15" left="25" right="25" top="10" />
+            </padding>
+
+            <Button onAction="#handleSave" text="Save" />
+            <Button onAction="#handleCancel" text="Cancel" />
+
+        </HBox>
+    </bottom>
+
+</BorderPane>
