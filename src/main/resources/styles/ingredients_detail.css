@@ -1,0 +1,111 @@
+/* ===== ROOT ===== */
+.root {
+    -fx-font-family: "Segoe UI";
+    -fx-background-color: #f5efe9;
+}
+
+/* ===== TITLE ===== */
+.label {
+    -fx-text-fill: #4e342e;
+    -fx-font-size: 14px;
+}
+
+.border-pane > .top .label {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+/* ===== TEXT FIELD ===== */
+.text-field {
+    -fx-background-color: white;
+    -fx-border-color: #8d6e63;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 6 10;
+}
+
+.text-field:focused {
+    -fx-border-color: #5d4037;
+}
+
+/* ===== COMBOBOX ===== */
+.combo-box {
+    -fx-background-color: white;
+    -fx-border-color: #8d6e63;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+}
+
+.combo-box:focused {
+    -fx-border-color: #5d4037;
+}
+
+/* nút mũi tên */
+.combo-box .arrow-button {
+    -fx-background-color: #8d6e63;
+}
+
+.combo-box .arrow {
+    -fx-background-color: white;
+}
+
+/* dropdown list nâu */
+.combo-box-popup .list-view {
+    -fx-background-color: #5d4037;
+}
+
+.combo-box-popup .list-cell {
+    -fx-background-color: #5d4037;
+    -fx-text-fill: white;
+}
+
+.combo-box-popup .list-cell:hover {
+    -fx-background-color: #3e2723;
+}
+
+/* ===== DATE PICKER ===== */
+.date-picker {
+    -fx-background-color: white;
+    -fx-border-color: #8d6e63;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+}
+
+.date-picker:focused {
+    -fx-border-color: #5d4037;
+}
+
+/* calendar popup */
+.date-picker-popup {
+    -fx-background-color: #5d4037;
+}
+
+.date-picker-popup .day-cell {
+    -fx-text-fill: white;
+}
+
+.date-picker-popup .day-cell:hover {
+    -fx-background-color: #3e2723;
+}
+
+/* ===== BUTTON ===== */
+.button {
+    -fx-background-color: #6d4c41;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-padding: 8 18;
+}
+
+.button:hover {
+    -fx-background-color: #5d4037;
+}
+
+.button:pressed {
+    -fx-background-color: #4e342e;
+}
+
+/* ===== BOTTOM BAR ===== */
+.hbox {
+    -fx-background-color: transparent;
+}

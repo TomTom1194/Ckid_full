@@ -8,15 +8,20 @@ import javafx.stage.Stage;
 
 public class IngredientsDetailController {
 
-    @FXML private TextField idField, nameField, priceField, supplierField, stockField;
-    @FXML private ComboBox<String> unitComboBox;
-    @FXML private DatePicker expiryDatePicker;
-    @FXML private Button updateButton;
+    @FXML
+    private TextField idField, nameField, priceField, supplierField, stockField;
+    @FXML
+    private ComboBox<String> unitComboBox;
+    @FXML
+    private DatePicker expiryDatePicker;
+    @FXML
+    private Button updateButton;
 
     private Ingredients ingredient;
     private boolean viewOnly = false;
-
     @FXML
+    private TextField stock;
+
     public void initialize() {
         unitComboBox.getItems().addAll("kg", "lít", "quả", "hộp");
     }
@@ -33,8 +38,9 @@ public class IngredientsDetailController {
         supplierField.setText(i.getSupplier());
         expiryDatePicker.setValue(i.getExpiry_date());
         stockField.setText(String.valueOf(i.getSafety_stock()));
-        stockField.setText(String.valueOf(ingredient.getSafety_stock()));
-        stockField.setDisable(true);
+        stock.setText(String.valueOf(i.getStock()));
+//        stockField.setDisable(true);
+        stock.setDisable(true);
     }
 
     public void setViewOnly(boolean b) {
@@ -46,20 +52,23 @@ public class IngredientsDetailController {
         supplierField.setDisable(true);
         expiryDatePicker.setDisable(true);
         stockField.setDisable(true);
-
+        stock.setDisable(true);
         updateButton.setVisible(!b);
     }
 
     @FXML
     private void updateIngredient() {
-        if (!validateInput()) return;
+        if (!validateInput()) {
+            return;
+        }
 
         ingredient.setName(nameField.getText());
         ingredient.setUnit(unitComboBox.getValue());
         ingredient.setUnit_price(Double.parseDouble(priceField.getText()));
         ingredient.setSupplier(supplierField.getText());
         ingredient.setExpiry_date(expiryDatePicker.getValue());
-        
+        ingredient.setSafety_stock(Integer.parseInt(stockField.getText().trim()));
+
 
         new IngredientsDAO().updateIngredient(ingredient);
         close();
@@ -73,7 +82,7 @@ public class IngredientsDetailController {
     // ================== VALIDATION ==================
     private boolean validateInput() {
 
-        // GIÁ KHÔNG ÂM
+        
         try {
             double price = Double.parseDouble(priceField.getText());
             if (price < 0) {
@@ -85,7 +94,7 @@ public class IngredientsDetailController {
             return false;
         }
 
-        // STOCK KHÔNG ÂM
+        
         try {
             int stock = Integer.parseInt(stockField.getText());
             if (stock < 0) {
@@ -106,5 +115,5 @@ public class IngredientsDetailController {
         a.setContentText(msg);
         a.showAndWait();
     }
-    
+
 }

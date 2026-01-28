@@ -1,7 +1,21 @@
-/*
- * Empty Stylesheet file.
- */
+/* ================= MENU BUTTON ================= */
+.menu-button {
+    -fx-background-color: white;
+    -fx-text-fill: #7f5539;
+    -fx-border-color: #7f5539;
+    -fx-border-radius: 20;
+    -fx-background-radius: 20;
+    -fx-font-weight: bold;
+    -fx-padding: 6 18;
+    -fx-cursor: hand;
+}
 
-.mainFxmlClass {
+.menu-button:hover {
+    -fx-background-color: #f5efe9;
+}
 
+/* ===== ACTIVE MENU ===== */
+.menu-button.active {
+    -fx-background-color: #7f5539;
+    -fx-text-fill: white;
 }

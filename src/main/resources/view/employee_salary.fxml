@@ -1,24 +1,33 @@
 <?xml version="1.0" encoding="UTF-8"?>
 
-<?import javafx.scene.control.*?>
-<?import javafx.scene.layout.*?>
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane prefHeight="480.0" prefWidth="900.0"
-            xmlns="http://javafx.com/javafx/25"
-            xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.ckid.SalaryController">
+<BorderPane prefHeight="480.0" prefWidth="1088.0" stylesheets="/styles/employee_salary.css" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ckid.SalaryController">
 
     <!-- ===== TOP ===== -->
     <top>
         <HBox alignment="CENTER" prefHeight="46.0" spacing="10">
-            <Region HBox.hgrow="ALWAYS"/>
-            <Label text="PAYROLL">
+            <Region HBox.hgrow="ALWAYS" />
+            <Label styleClass="page-title" text="PAYROLL">
                 <font>
-                    <Font name="System Bold" size="22.0"/>
+                    <Font name="System Bold" size="22.0" />
                 </font>
+            <HBox.margin>
+               <Insets bottom="12.0" />
+            </HBox.margin>
             </Label>
-            <Region HBox.hgrow="ALWAYS"/>
+            <Region HBox.hgrow="ALWAYS" />
             
         </HBox>
     </top>
@@ -27,34 +36,40 @@
     <center>
         <VBox spacing="10">
             <HBox spacing="10">
-                <Label text="Month:"/>
-                <DatePicker fx:id="monthPicker"/>
-                <Button text="Search" onAction="#searchByMonth"/>
-                <Button text="Show All" onAction="#showAll"/>
+                <Label text="Month:" />
+                <ComboBox fx:id="cbMonth" prefWidth="120" promptText="Month" />
+                <ComboBox fx:id="cbYear" prefWidth="120" promptText="Year" />
+
+                <TextField fx:id="tfName" promptText="employee name" />
+
+<!--                <Button fx:id="btnSearch" onAction="#SearchName" text="Search" />
+                <Button fx:id="btnShow" onAction="#showAll" text="Show All" />-->
             </HBox>
+
 
             <TableView fx:id="payrollTable" VBox.vgrow="ALWAYS">
                 <columns>
-                    <TableColumn fx:id="idColumn" text="ID" prefWidth="50"/>
-                    <TableColumn fx:id="employeeIdColumn" text="Employee ID" prefWidth="120"/>
-                    <TableColumn fx:id="monthYearColumn" text="Month" prefWidth="100"/>
-                    <TableColumn fx:id="baseSalaryColumn" text="Base Salary" prefWidth="120"/>
-                    <TableColumn fx:id="totalHoursColumn" text="Total Hours" prefWidth="100"/>
-                    <TableColumn fx:id="overtimeColumn" text="Overtime" prefWidth="100"/>
-                    <TableColumn fx:id="bonusColumn" text="Bonus" prefWidth="100"/>
-                    <TableColumn fx:id="deductionsColumn" text="Deductions" prefWidth="100"/>
-                    <TableColumn fx:id="finalSalaryColumn" text="Final Salary" prefWidth="130"/>
-                    <TableColumn fx:id="generatedDateColumn" text="Generated Date" prefWidth="130"/>
+                    <TableColumn fx:id="idColumn" prefWidth="50" text="ID" />
+                    <TableColumn fx:id="employeeIdColumn" prefWidth="89.38141250610352" text="Employee ID" />
+                    <TableColumn fx:id="colName" prefWidth="150.6185760498047" text="Name" />
+                    <TableColumn fx:id="monthYearColumn" prefWidth="100" text="Month" />
+                    <TableColumn fx:id="baseSalaryColumn" prefWidth="120" text="Base Salary" />
+                    <TableColumn fx:id="totalHoursColumn" prefWidth="100" text="Total Hours" />
+                    <TableColumn fx:id="overtimeColumn" prefWidth="100" text="Overtime" />
+                    <TableColumn fx:id="bonusColumn" prefWidth="100" text="Bonus" />
+                    <TableColumn fx:id="deductionsColumn" prefWidth="100" text="Deductions" />
+                    <TableColumn fx:id="finalSalaryColumn" prefWidth="130" text="Final Salary" />
+                    <TableColumn fx:id="generatedDateColumn" prefWidth="130" text="Generated Date" />
                 </columns>
             </TableView>
         </VBox>
     </center>
 
     <bottom>
-        <HBox alignment="CENTER" spacing="20" prefHeight="60">
-<!--                <Button text="APPLY DEDUCTION" onAction="#applyDeduction"/>-->
-                <!--<Button text="INSERT" onAction="#chotLuong"/>-->
-
+        <HBox alignment="CENTER" prefHeight="60" spacing="20">
+            <children>
+                <Button fx:id="btnDetail" mnemonicParsing="false" onAction="#ViewDetail" text="View Detail" />
+            </children>
         </HBox>
     </bottom>
 </BorderPane>

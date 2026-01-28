@@ -23,10 +23,12 @@ import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
 import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
+import javafx.scene.control.TextField;
 import javafx.scene.layout.FlowPane;
 import javafx.scene.layout.HBox;
 import javafx.stage.Modality;
 import javafx.stage.Stage;
+import model.Employees;
 import model.Product;
 
 public class MenuController implements Initializable {
@@ -54,6 +56,24 @@ public class MenuController implements Initializable {
 
     @FXML
     private HBox menuCart;
+    @FXML
+    private Button btnAll;
+    @FXML
+    private Button btnMilktea;
+    @FXML
+    private Button btnCoffee;
+    @FXML
+    private Button btnJuice;
+    @FXML
+    private Button btnSmoothie;
+    @FXML
+    private Button btnCake;
+    @FXML
+    private Button btnSnack;
+    @FXML
+    private TextField tfSearchProduct;
+
+    private String currentCategory = "ALL";
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
@@ -69,18 +89,47 @@ public class MenuController implements Initializable {
             }
             recalcMenuCart();
         });
+        setActive(btnAll);
+
+        applyRolePermission();
+
+        tfSearchProduct.textProperty().addListener((obs, o, n) -> loadProductsByFilter());
 
     }
 
     private void loadProducts() {
+        
+        loadProductsByFilter();
+    }
+
+    private void loadProductsByFilter() {
+        String kw = tfSearchProduct.getText() == null ? "" : tfSearchProduct.getText().trim();
+
+        ObservableList<Product> list;
+
+        boolean hasKeyword = !kw.isBlank();
+        boolean isAll = currentCategory.equalsIgnoreCase("ALL");
+
+        if (hasKeyword && isAll) {
+            list = productDAO.searchByNameWithSizes(kw);
+        } else if (hasKeyword) {
+            list = productDAO.searchByCategoryAndNameWithSizes(currentCategory, kw);
+        } else if (isAll) {
+            list = productDAO.findAllWithSizes();
+        } else {
+            list = productDAO.findByCategoryWithSizes(currentCategory);
+        }
+
+        renderProducts(list);
+    }
+
+    private void renderProducts(ObservableList<Product> products) {
         fpProducts.getChildren().clear();
 
-        for (Product p : productDAO.findAllWithSizes()) {
+        for (Product p : products) {
             try {
-                FXMLLoader loader
-                        = new FXMLLoader(getClass().getResource("/view/product_card.fxml"));
+                FXMLLoader loader = new FXMLLoader(getClass().getResource("/view/product_card.fxml"));
                 Parent card = loader.load();
-                System.out.println(card.getStylesheets());
 
                 Product_cardController cardController = loader.getController();
                 cardController.setData(p);
@@ -96,11 +145,9 @@ public class MenuController implements Initializable {
                         boolean ok = productDAO.hideProduct(product.getProduct_id());
                         if (ok) {
                             new Alert(Alert.AlertType.INFORMATION,
-                                    "Delete successful!\n"
-                                    + product.getProduct_id() + " - " + product.getName())
+                                    "Delete successful!\n" + product.getProduct_id() + " - " + product.getName())
                                     .showAndWait();
-
-                            loadProducts();
+                            loadProductsByFilter();
                         } else {
                             new Alert(Alert.AlertType.ERROR, "Delete failed!").show();
                         }
@@ -109,13 +156,10 @@ public class MenuController implements Initializable {
 
                 cardController.setOnEdit(product -> {
                     try {
-                        FXMLLoader editLoader
-                                = new FXMLLoader(getClass().getResource("/view/product_edit.fxml"));
+                        FXMLLoader editLoader = new FXMLLoader(getClass().getResource("/view/product_edit.fxml"));
                         Parent root = editLoader.load();
 
-                        Product_editController editController
-                                = editLoader.getController();
-
+                        Product_editController editController = editLoader.getController();
                         editController.setProduct(product);
 
                         Stage stage = new Stage();
@@ -124,28 +168,23 @@ public class MenuController implements Initializable {
                         stage.setScene(new Scene(root));
                         stage.showAndWait();
 
-                        loadProducts();
-
+                        loadProductsByFilter();
                     } catch (IOException e) {
                         e.printStackTrace();
-                        new Alert(Alert.AlertType.ERROR,
-                                "Cannot open edit form").show();
+                        new Alert(Alert.AlertType.ERROR, "Cannot open edit form").show();
                     }
                 });
 
                 cardController.setOnAddToCart((product, size, qty) -> {
-
                     BigDecimal price = product.getPrice(size);
                     if (price == null || price.signum() <= 0) {
                         return;
                     }
-
                     addOrUpdateCart(product, size, price, qty);
-
-                    
                 });
 
                 fpProducts.getChildren().add(card);
+
             } catch (IOException e) {
                 e.printStackTrace();
             }
@@ -247,6 +286,85 @@ public class MenuController implements Initializable {
                 price,
                 qty
         ));
+    }
+
+    @FXML
+    private void sortAll(ActionEvent event) {
+        currentCategory = "ALL";
+        setActive(btnAll);
+        loadProductsByFilter();
+    }
+
+    @FXML
+    private void sortMilktea(ActionEvent event) {
+        currentCategory = "MILK TEA";
+        setActive(btnMilktea);
+        loadProductsByFilter();
+    }
+
+    @FXML
+    private void sortCoffee(ActionEvent event) {
+        currentCategory = "COFFEE";
+        setActive(btnCoffee);
+        loadProductsByFilter();
+    }
+
+    @FXML
+    private void sortJuice(ActionEvent event) {
+        currentCategory = "JUICE";
+        setActive(btnJuice);
+        loadProductsByFilter();
+    }
+
+    @FXML
+    private void sortSmoothie(ActionEvent event) {
+        currentCategory = "SMOOTHIE";
+        setActive(btnSmoothie);
+        loadProductsByFilter();
+    }
+
+    @FXML
+    private void sortCake(ActionEvent event) {
+        currentCategory = "CAKE";
+        setActive(btnCake);
+        loadProductsByFilter();
+    }
+
+    @FXML
+    private void sortSnack(ActionEvent event) {
+        currentCategory = "SNACK";
+        setActive(btnSnack);
+        loadProductsByFilter();
+    }
+
+    @FXML
+    private void onSearchProduct(ActionEvent event) {
+        loadProductsByFilter();
+    }
+
+    private void applyRolePermission() {
+        Employees emp = SessionController.get();
+        if (emp == null) {
+            return;
+        }
+
+        String role = emp.getRole();
+        role = role == null ? "" : role.trim().toUpperCase();
+
+        if ("LEADER".equals(role) || "STAFF".equals(role)) {
+            btnAdd.setVisible(false);
+            btnAdd.setManaged(false);
+        }
+    }
+
+    private void setActive(Button active) {
+        List<Button> all = List.of(btnAll, btnMilktea, btnCoffee, btnJuice, btnSmoothie, btnCake, btnSnack);
+        for (Button b : all) {
+            b.getStyleClass().remove("active");
+        }
+        if (active != null) {
+            active.getStyleClass().add("active");
+        }
     }
 
 }

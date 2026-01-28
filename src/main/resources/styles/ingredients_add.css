@@ -1,0 +1,94 @@
+/* ===== ROOT ===== */
+.root {
+    -fx-font-family: "Segoe UI";
+    -fx-background-color: #f6f1eb; /* nền be nhạt */
+}
+
+/* ===== TITLE ===== */
+.label {
+    -fx-text-fill: #4e342e;
+    -fx-font-size: 14px;
+}
+
+.label:first-child {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+/* ===== TEXT FIELD ===== */
+.text-field {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #8d6e63;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 6 10;
+}
+
+.text-field:focused {
+    -fx-border-color: #5d4037;
+}
+
+/* ===== DATE PICKER ===== */
+.date-picker {
+    -fx-background-color: white;
+    -fx-border-color: #8d6e63;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+}
+
+.date-picker:focused {
+    -fx-border-color: #5d4037;
+}
+
+/* ===== COMBOBOX ===== */
+.combo-box {
+    -fx-background-color: white;
+    -fx-border-color: #8d6e63;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+}
+
+/* nút mũi tên */
+.combo-box .arrow-button {
+    -fx-background-color: #8d6e63;
+}
+
+.combo-box .arrow {
+    -fx-background-color: white;
+}
+
+/* ===== DROPDOWN LIST (thả xuống nâu) ===== */
+.combo-box-popup .list-view {
+    -fx-background-color: #5d4037;
+}
+
+.combo-box-popup .list-cell {
+    -fx-text-fill: white;
+    -fx-background-color: #5d4037;
+}
+
+.combo-box-popup .list-cell:hover {
+    -fx-background-color: #3e2723;
+}
+
+/* ===== BUTTON ===== */
+.button {
+    -fx-background-color: #6d4c41;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-padding: 8 18;
+    -fx-background-radius: 8;
+}
+
+.button:hover {
+    -fx-background-color: #5d4037;
+}
+
+.button:pressed {
+    -fx-background-color: #4e342e;
+}
+
+/* ===== BOTTOM BAR ===== */
+.hbox {
+    -fx-background-color: transparent;
+}

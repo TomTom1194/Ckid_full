@@ -11,8 +11,10 @@ import java.math.BigDecimal;
 import java.net.URL;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.Paths;
 import java.nio.file.StandardCopyOption;
 import java.util.ResourceBundle;
+import javafx.collections.FXCollections;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.fxml.Initializable;
@@ -20,6 +22,7 @@ import javafx.scene.Node;
 import javafx.scene.control.Alert;
 import javafx.scene.control.Alert.AlertType;
 import javafx.scene.control.Button;
+import javafx.scene.control.ComboBox;
 import javafx.scene.control.Label;
 import javafx.scene.control.TextArea;
 import javafx.scene.control.TextField;
@@ -44,8 +47,7 @@ public class Product_editController implements Initializable {
     private Label productID;
     @FXML
     private TextField nameproduct;
-    @FXML
-    private TextField category;
+//    private TextField category;
     @FXML
     private TextArea desc;
     @FXML
@@ -61,13 +63,20 @@ public class Product_editController implements Initializable {
     private File selectedImageFile;
     @FXML
     private Button btnCancel;
+//    private static final Path UPLOAD_DIR
+//            = Paths.get(System.getProperty("user.home"), ".ckid", "uploads");
+    @FXML
+    private ComboBox<String> cbCategory;
 
     /**
      * Initializes the controller class.
      */
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        // TODO
+         cbCategory.setItems(FXCollections.observableArrayList(
+            "MILK TEA", "COFFEE", "JUICE", "SMOOTHIE", "CAKE", "SNACK"
+    ));
+    cbCategory.setEditable(false);
     }
 
     @FXML
@@ -99,11 +108,16 @@ public class Product_editController implements Initializable {
 
         String id = product.getProduct_id();
         String name = nameproduct.getText() == null ? "" : nameproduct.getText().trim();
-        String cate = category.getText() == null ? "" : category.getText().trim();
+        String cate = cbCategory.getValue() == null ? "" : cbCategory.getValue().trim();
         String des = desc.getText() == null ? "" : desc.getText().trim();
 
         if (name.isEmpty()) {
             new Alert(AlertType.WARNING, "Name cannot be empty").show();
+            return;
+        }
+
+        if (productDAO.existsByNameExceptId(name, id)) {
+            new Alert(AlertType.WARNING, "Product name already exists!").show();
             return;
         }
 
@@ -139,6 +153,7 @@ public class Product_editController implements Initializable {
         } catch (NumberFormatException e) {
             new Alert(Alert.AlertType.ERROR,
                     "Price must be a number greater than 0.").show();
+
             return;
         }
 
@@ -147,29 +162,7 @@ public class Product_editController implements Initializable {
         product.setDescription(des);
 
         if (selectedImageFile != null && selectedImageFile.exists()) {
-            try {
-                Path uploadDir = Path.of(System.getProperty("user.dir"), "uploads");
-                Files.createDirectories(uploadDir);
-
-                String original = selectedImageFile.getName();
-                String ext = "";
-                int dot = original.lastIndexOf('.');
-                if (dot >= 0) {
-                    ext = original.substring(dot); // .png/.jpg/...
-                }
-
-                String savedName = id + "_" + System.currentTimeMillis() + ext;
-
-                Path target = uploadDir.resolve(savedName);
-                Files.copy(selectedImageFile.toPath(), target, StandardCopyOption.REPLACE_EXISTING);
-
-                product.setImage(savedName);
-
-            } catch (Exception ex) {
-                ex.printStackTrace();
-                new Alert(AlertType.ERROR, "Copy image failed!").show();
-                return;
-            }
+            product.setImage(selectedImageFile.getAbsolutePath()); // giống Product_addController
         }
 
         boolean okProd = productDAO.updateProduct(product);
@@ -195,7 +188,7 @@ public class Product_editController implements Initializable {
 
         productID.setText(p.getProduct_id());
         nameproduct.setText(p.getName());
-        category.setText(p.getCategory());
+        cbCategory.setValue(p.getCategory());
         desc.setText(p.getDescription());
 
         BigDecimal m = p.getPrice(Product.Size.M);
@@ -205,18 +198,24 @@ public class Product_editController implements Initializable {
         priceL.setText(l != null ? l.toPlainString() : "");
 
         try {
-            if (p.getImage() != null && !p.getImage().isBlank()) {
-                Path imgPath = Path.of(System.getProperty("user.dir"), "uploads", p.getImage());
-                if (Files.exists(imgPath)) {
-                    productImage.setImage(new Image(imgPath.toUri().toString() + "?t=" + System.currentTimeMillis(), true));
-                } else {
-                    productImage.setImage(null);
-                }
+            String fileName = p.getImage();
+            if (fileName == null || fileName.isBlank()) {
+                productImage.setImage(null);
+                return;
+            }
+
+            File f = new File(fileName);
+            if (f.exists()) {
+                productImage.setImage(new Image(f.toURI().toString(), false));
             } else {
                 productImage.setImage(null);
+                System.out.println("Missing image: " + f.getAbsolutePath());
             }
-        } catch (Exception ignored) {
+        } catch (Exception e) {
+            e.printStackTrace();
+            productImage.setImage(null);
         }
+
     }
 
     @FXML

@@ -2,25 +2,50 @@
 
 <?import javafx.geometry.Insets?>
 <?import javafx.scene.control.Button?>
-<?import javafx.scene.control.DatePicker?>
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.control.TableColumn?>
 <?import javafx.scene.control.TableView?>
+<?import javafx.scene.control.TextField?>
 <?import javafx.scene.layout.BorderPane?>
 <?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.StackPane?>
 <?import javafx.scene.layout.VBox?>
+<?import javafx.scene.shape.SVGPath?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane prefHeight="479.0" prefWidth="1009.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ckid.IngredientsController">
+<BorderPane
+    xmlns="http://javafx.com/javafx/25"
+    xmlns:fx="http://javafx.com/fxml/1"
+    fx:controller="com.ckid.IngredientsController"
+    prefHeight="479.0"
+    prefWidth="1009.0"
+    stylesheets="/styles/ingredients.css">
 
     <!-- ===== TOP ===== -->
     <top>
-        <HBox alignment="CENTER" prefHeight="50">
+        <HBox alignment="CENTER_LEFT" prefHeight="50" spacing="10">
+            <Region HBox.hgrow="ALWAYS" />
             <Label text="Ingredient">
                 <font>
                     <Font size="24" />
                 </font>
             </Label>
+            <Region HBox.hgrow="ALWAYS" />
+
+            <!-- 🔔 Bell -->
+            <StackPane fx:id="bellPane" onMouseClicked="#onBellClicked" style="-fx-cursor: hand; -fx-padding: 0 6 0 0;">
+
+                <!-- Bell SVG -->
+                <SVGPath fx:id="iconBell" content="M12 22c1.1 0 2-.9 2-2h-4c0 1.1.9 2 2 2zm6-6V11c0-3.07-1.64-5.64-4.5-6.32V4c0-.83-.67-1.5-1.5-1.5S10.5 3.17 10.5 4v.68C7.64 5.36 6 7.92 6 11v5l-2 2v1h16v-1l-2-2z" fill="#111111" scaleX="1.1" scaleY="1.1" />
+
+                <!-- Badge -->
+                <Label fx:id="badgeLabel" style="-fx-background-color: #ff3b30;                   -fx-text-fill: white;                   -fx-font-size: 10;                   -fx-font-weight: bold;                   -fx-min-width: 18;                   -fx-alignment: CENTER;                   -fx-padding: 2 6 2 6;                   -fx-background-radius: 999;" text="0" translateX="6" translateY="-6" visible="false" StackPane.alignment="TOP_RIGHT" />
+                <HBox.margin>
+                    <Insets right="12.0" />
+                </HBox.margin>
+            </StackPane>
+
         </HBox>
     </top>
 
@@ -32,11 +57,10 @@
             </padding>
 
             <HBox spacing="10">
-                <Label text="From date:" />
-                <DatePicker />
-                <Label text="To date:" />
-                <DatePicker />
-                <Button text="Search" />
+                <Label text="Name : " />
+                <TextField fx:id="namesearchfield" onAction="#searchbyname" prefHeight="26.0" prefWidth="201.0" promptText="Enter Name" />
+                <Button onAction="#searchbyname" text="Search" />
+                <Button fx:id="showallButton" mnemonicParsing="false" onAction="#showallIngredient" text="Show All" />
             </HBox>
 
             <TableView fx:id="tblIngredients" VBox.vgrow="ALWAYS">
@@ -48,8 +72,7 @@
                     <TableColumn fx:id="colSupplier" prefWidth="162.39996337890625" text="Supplier" />
                     <TableColumn fx:id="colExpiry" prefWidth="130.39996337890625" text="Expiry Date" />
                     <TableColumn fx:id="colSafety" prefWidth="135.99993896484375" text="Safety Stock" />
-               <TableColumn fx:id="colStock" text="Stock"/>
-
+                    <TableColumn fx:id="colStock" text="Stock" />
                 </columns>
             </TableView>
         </VBox>
@@ -63,10 +86,9 @@
             </padding>
 
             <Button fx:id="btnAdd" onAction="#handleAdd" text="Add" />
-            <Button onAction="#handleEdit" text="Edit" />
-         <!--<Button mnemonicParsing="false" onAction="#handleDelete" text="Delete" />-->
-         <Button mnemonicParsing="false" onAction="#handleView" text="View" />
-            <Button mnemonicParsing="false" onAction="#handleImport" text="Import" />
+            <Button fx:id="btnEdit" onAction="#handleEdit" text="Edit" />
+            <Button mnemonicParsing="false" onAction="#handleView" text="View" />
+            <Button fx:id="btnImport" mnemonicParsing="false" onAction="#handleImport" text="Import" />
             <Button mnemonicParsing="false" onAction="#handleExport" text="Export" />
             <Button mnemonicParsing="false" onAction="#handleHistory" text="History" />
         </HBox>

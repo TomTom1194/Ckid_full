@@ -19,24 +19,38 @@ import javafx.scene.Node;
 
 public class EmployeesController implements Initializable {
 
-    @FXML private TableView<Employees> employeesTable;
+    @FXML
+    private TableView<Employees> employeesTable;
 
-    @FXML private TableColumn<Employees, String> idColumn;
-    @FXML private TableColumn<Employees, String> nameColumn;
-    @FXML private TableColumn<Employees, String> imageColumn;
-    @FXML private TableColumn<Employees, String> roleColumn;
-    @FXML private TableColumn<Employees, String> phoneColumn;
-    @FXML private TableColumn<Employees, String> emailColumn;
-    @FXML private TableColumn<Employees, LocalDate> hireDateColumn;
-    @FXML private TableColumn<Employees, BigDecimal> salaryColumn;
-    @FXML private TableColumn<Employees, String> statusColumn;
-    @FXML private TableColumn<Employees, String> userColumn;
-    @FXML private TableColumn<Employees, String> passwordColumn;
+    @FXML
+    private TableColumn<Employees, String> idColumn;
+    @FXML
+    private TableColumn<Employees, String> nameColumn;
+//    @FXML
+//    private TableColumn<Employees, String> imageColumn;
+    @FXML
+    private TableColumn<Employees, String> roleColumn;
+    @FXML
+    private TableColumn<Employees, String> phoneColumn;
+    @FXML
+    private TableColumn<Employees, String> emailColumn;
+    @FXML
+    private TableColumn<Employees, LocalDate> hireDateColumn;
+    @FXML
+    private TableColumn<Employees, BigDecimal> salaryColumn;
+    @FXML
+    private TableColumn<Employees, String> statusColumn;
+    @FXML
+    private TableColumn<Employees, String> userColumn;
+    @FXML
+    private TableColumn<Employees, String> passwordColumn;
 
-    @FXML private TextField nameSearchField;
-    @FXML private Button showAllButton;
-    @FXML private Button addButton;
-    
+    @FXML
+    private TextField nameSearchField;
+    @FXML
+    private Button showAllButton;
+    @FXML
+    private Button addButton;
 
     private final EmployeeDAO dao = new EmployeeDAO();
 
@@ -46,7 +60,7 @@ public class EmployeesController implements Initializable {
 
         idColumn.setCellValueFactory(new PropertyValueFactory<>("employeeId"));
         nameColumn.setCellValueFactory(new PropertyValueFactory<>("fullName"));
-        imageColumn.setCellValueFactory(new PropertyValueFactory<>("imagePath")); // 🔥 THIẾU DÒNG NÀY
+//        imageColumn.setCellValueFactory(new PropertyValueFactory<>("imagePath")); // 🔥 THIẾU DÒNG NÀY
         roleColumn.setCellValueFactory(new PropertyValueFactory<>("role"));
         phoneColumn.setCellValueFactory(new PropertyValueFactory<>("phone"));
         emailColumn.setCellValueFactory(new PropertyValueFactory<>("email"));
@@ -55,16 +69,56 @@ public class EmployeesController implements Initializable {
         statusColumn.setCellValueFactory(new PropertyValueFactory<>("status"));
         userColumn.setCellValueFactory(new PropertyValueFactory<>("user"));
         passwordColumn.setCellValueFactory(new PropertyValueFactory<>("password"));
+        employeesTable.setRowFactory(tv -> new TableRow<>() {
+            @Override
+            protected void updateItem(Employees emp, boolean empty) {
+                super.updateItem(emp, empty);
 
-        
+                if (emp == null || empty) {
+                    setOpacity(1);
+                    setStyle("");
+                    return;
+                }
+
+                // inactive
+                if ("inactive".equalsIgnoreCase(emp.getStatus())) {
+
+                    if (isSelected()) {
+                        
+                        setOpacity(1);
+                        setStyle("-fx-background-color: -fx-selection-bar;");
+                    } else {
+                        
+                        setOpacity(0.45);
+                        setStyle("-fx-background-color: #f2f2f2;");
+                    }
+
+                } else {
+                    // active
+                    setOpacity(1);
+                    setStyle("");
+                }
+            }
+        });
 
         loadData();
         showAllButton.setDisable(true);
     }
 
     private void loadData() {
-        ObservableList<Employees> list =
-                FXCollections.observableArrayList(dao.getAllEmployees());
+        ObservableList<Employees> list
+                = FXCollections.observableArrayList(dao.getAllEmployees());
+
+        list.sort((a, b) -> {
+            if (a.getStatus().equals("inactive") && b.getStatus().equals("active")) {
+                return 1; // inactive xuống dưới
+            }
+            if (a.getStatus().equals("active") && b.getStatus().equals("inactive")) {
+                return -1;
+            }
+            return 0;
+        });
+
         employeesTable.setItems(list);
     }
 
@@ -77,9 +131,9 @@ public class EmployeesController implements Initializable {
             return;
         }
         employeesTable.setItems(
-            FXCollections.observableArrayList(
-                dao.searchEmployeeByName(name)
-            )
+                FXCollections.observableArrayList(
+                        dao.searchEmployeeByName(name)
+                )
         );
         showAllButton.setDisable(false);
     }
@@ -119,24 +173,23 @@ public class EmployeesController implements Initializable {
         openDetail(emp, true);
     }
 
-    // ================= DELETE =================
-    @FXML
-    private void DeleteEmployee(ActionEvent e) {
-        Employees emp = employeesTable.getSelectionModel().getSelectedItem();
-        if (emp == null) {
-            alert("Error", "Please select an employee", Alert.AlertType.WARNING);
-            return;
-        }
-        if (dao.softDeleteEmployee(emp.getEmployeeId())) {
-            loadData();
-        }
-    }
-
+//    // ================= DELETE =================
+//    @FXML
+//    private void DeleteEmployee(ActionEvent e) {
+//        Employees emp = employeesTable.getSelectionModel().getSelectedItem();
+//        if (emp == null) {
+//            alert("Error", "Please select an employee", Alert.AlertType.WARNING);
+//            return;
+//        }
+//        if (dao.softDeleteEmployee(emp.getEmployeeId())) {
+//            loadData();
+//        }
+//    }
     // ================= HELPER =================
     private void openDetail(Employees emp, boolean isUpdate) {
         try {
             FXMLLoader loader = new FXMLLoader(
-                getClass().getResource("/view/employee_detail.fxml")
+                    getClass().getResource("/view/employee_detail.fxml")
             );
             Parent root = loader.load();
             EmployeesDetailController ctrl = loader.getController();
@@ -170,5 +223,4 @@ public class EmployeesController implements Initializable {
         a.show();
     }
 
-    
 }

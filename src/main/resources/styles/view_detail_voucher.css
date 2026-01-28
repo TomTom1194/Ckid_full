@@ -1,7 +1,27 @@
-/*
- * Empty Stylesheet file.
- */
+.root {
+    -fx-background-color: #fdfaf7;
+}
 
-.mainFxmlClass {
+/* TITLE */
+.label {
+    -fx-text-fill: #4e342e;
+    -fx-font-size: 14px;
+}
 
+.label:first-child {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #7f5539;
+}
+
+/* BUTTON */
+.button {
+    -fx-background-color: #7f5539;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+}
+
+.button:hover {
+    -fx-background-color: #6b4630;
 }

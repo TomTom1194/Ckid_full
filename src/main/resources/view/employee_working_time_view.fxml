@@ -7,7 +7,9 @@
 <BorderPane prefHeight="576.0" prefWidth="600.0"
             xmlns="http://javafx.com/javafx/25"
             xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.ckid.EmployeesWorkingTimeViewController">
+            fx:controller="com.ckid.EmployeesWorkingTimeViewController"
+            stylesheets="/styles/employees_working_time_view.css"
+>
 
     <!-- ===== TITLE ===== -->
     <top>

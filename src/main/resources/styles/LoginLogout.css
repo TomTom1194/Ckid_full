@@ -1,0 +1,64 @@
+/* ================= ROOT ================= */
+.root {
+    -fx-background-color: #fffaf6;
+    -fx-font-family: "Segoe UI";
+}
+
+/* ================= TITLE ================= */
+.label {
+    -fx-text-fill: #4b2e1e;
+    -fx-font-size: 13px;
+}
+
+.label:contains("LOGIN") {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #7f5539;
+}
+
+/* ================= TEXT FIELD ================= */
+.text-field,
+.password-field {
+    -fx-background-color: white;
+    -fx-border-color: #7f5539;
+    -fx-border-radius: 18;
+    -fx-background-radius: 18;
+    -fx-padding: 8 14;
+    -fx-font-size: 13px;
+}
+
+.text-field:focused,
+.password-field:focused {
+    -fx-border-color: #9c6b4f;
+}
+
+/* Placeholder */
+.text-field .prompt-text,
+.password-field .prompt-text {
+    -fx-text-fill: #b08968;
+}
+
+/* ================= BUTTON ================= */
+.button {
+    -fx-background-color: #7f5539;
+    -fx-text-fill: white;
+    -fx-font-size: 14px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 20;
+    -fx-padding: 8 22;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: #9c6b4f;
+}
+
+.button:pressed {
+    -fx-background-color: #6b432d;
+}
+
+/* ================= ERROR ================= */
+#errorLabel {
+    -fx-text-fill: #c0392b;
+    -fx-font-size: 12px;
+}

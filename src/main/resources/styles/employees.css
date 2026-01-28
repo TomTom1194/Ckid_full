@@ -1,7 +1,147 @@
-/*
- * Empty Stylesheet file.
- */
-
-.mainFxmlClass {
-
+/* ================= ROOT ================= */
+.root {
+    -fx-font-family: "Segoe UI", Arial;
+    -fx-background-color: #ffffff;
 }
+
+/* ================= LABEL ================= */
+.label {
+    -fx-text-fill: #7f5539;
+    -fx-font-weight: bold;
+}
+
+/* ================= BUTTON ================= */
+.button {
+    -fx-background-color: #7f5539;
+    -fx-text-fill: white;
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-background-radius: 20;
+    -fx-padding: 6 16;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: #9c6b4f;
+}
+
+.button:pressed {
+    -fx-background-color: #6b432d;
+}
+
+/* Button Show All */
+#showAllButton {
+    -fx-background-color: white;
+    -fx-text-fill: #7f5539;
+    -fx-border-color: #7f5539;
+    -fx-border-radius: 20;
+    -fx-background-radius: 20;
+}
+
+#showAllButton:hover {
+    -fx-background-color: #f5efe9;
+}
+
+/* ================= TEXT FIELD ================= */
+.text-field {
+    -fx-background-color: white;
+    -fx-border-color: #7f5539;
+    -fx-border-radius: 18;
+    -fx-background-radius: 18;
+    -fx-padding: 6 12;
+}
+
+.text-field:focused {
+    -fx-border-color: #9c6b4f;
+}
+
+/* ================= TABLE VIEW (BO GÓC CHUẨN) ================= */
+.table-view {
+    -fx-background-color: white;
+    -fx-border-color: #7f5539;
+    -fx-border-radius: 14;
+    -fx-background-radius: 14;
+    -fx-padding: 0;
+}
+
+/* Fix bo góc thật sự */
+.table-view > .virtual-flow {
+    -fx-background-color: white;
+    -fx-background-radius: 0 0 14 14;
+}
+
+.table-view .corner {
+    -fx-background-color: #7f5539;
+}
+
+/* ================= HEADER ================= */
+.table-view .column-header-background {
+    -fx-background-color: #7f5539;
+    -fx-background-radius: 14 14 0 0;
+}
+
+.table-view .column-header,
+.table-view .filler {
+    -fx-background-color: transparent;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+/* ================= ROW ================= */
+.table-row-cell {
+    -fx-background-color: white;
+    -fx-border-color: transparent;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: #f6efe9;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #e7d7cc;
+}
+
+/* ================= SCROLL BAR ================= */
+.table-view .scroll-bar {
+    -fx-background-color: transparent;
+}
+
+.table-view .scroll-bar .track {
+    -fx-background-color: #f3ebe6;
+}
+
+.table-view .scroll-bar .thumb {
+    -fx-background-color: #7f5539;
+    -fx-background-radius: 10;
+}
+
+.table-view .scroll-bar .thumb:hover {
+    -fx-background-color: #9c6b4f;
+}
+
+.table-view .increment-button,
+.table-view .decrement-button {
+    -fx-background-color: transparent;
+}
+
+.page-title {
+    -fx-font-size: 24px;
+    -fx-font-weight: 800;
+    -fx-text-fill: -text;
+
+    /* background */
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+
+    /* border coffee */
+    -fx-border-color: #7f5539;
+    -fx-border-width: 1.2;
+    -fx-border-radius: 10;
+
+    /* spacing */
+    -fx-padding: 10 16 10 16;
+}
+

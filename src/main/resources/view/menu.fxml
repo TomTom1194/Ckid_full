@@ -21,8 +21,8 @@
         <Label layoutX="264.0" layoutY="126.0" text="Menu" />
     </children>
     <top>
-        <VBox alignment="TOP_CENTER" prefHeight="57.0" prefWidth="400.0">
-            <Label prefHeight="48.0" prefWidth="68.0" styleClass="menu" text="Menu" BorderPane.alignment="CENTER">
+        <VBox prefHeight="57.0" prefWidth="400.0">
+            <Label  styleClass="page-title" text="Menu" BorderPane.alignment="CENTER">
                 <font>
                     <Font name="Arial Bold" size="17.0" />
                 </font>
@@ -32,16 +32,31 @@
             </Label>
             <HBox prefHeight="100.0" prefWidth="200.0">
                 <children>
-                    <TextField prefHeight="26.0" prefWidth="147.0" promptText="search product....">
+                    <VBox prefHeight="60.0" prefWidth="547.0" spacing="8.0">
+                        <children>
+                            <TextField fx:id="tfSearchProduct" onAction="#onSearchProduct" prefHeight="26.0" prefWidth="147.0" promptText="search product...." />
+                            <HBox prefHeight="100.0" prefWidth="200.0" spacing="8.0">
+                                <children>
+                                    <Button fx:id="btnAll" mnemonicParsing="false" onAction="#sortAll" prefHeight="26.0" prefWidth="44.0" text="All" />
+                                    <Button fx:id="btnMilktea" layoutX="10.0" layoutY="10.0" mnemonicParsing="false" onAction="#sortMilktea" prefHeight="26.0" prefWidth="65.0" text="MILK TEA" />
+                                    <Button fx:id="btnCoffee" layoutX="62.0" layoutY="10.0" mnemonicParsing="false" onAction="#sortCoffee" prefHeight="26.0" prefWidth="71.0" text="COFFEE" />
+                                    <Button fx:id="btnJuice" layoutX="114.0" layoutY="10.0" mnemonicParsing="false" onAction="#sortJuice" prefHeight="26.0" prefWidth="63.0" text="JUICE" />
+                                    <Button fx:id="btnSmoothie" layoutX="150.0" layoutY="10.0" mnemonicParsing="false" onAction="#sortSmoothie" prefHeight="26.0" prefWidth="62.0" text="SMOOTHIE" />
+                                    <Button fx:id="btnCake" layoutX="218.0" layoutY="10.0" mnemonicParsing="false" onAction="#sortCake" prefHeight="26.0" prefWidth="62.0" text="CAKE" />
+                                    <Button fx:id="btnSnack" layoutX="233.0" layoutY="10.0" mnemonicParsing="false" onAction="#sortSnack" prefHeight="26.0" prefWidth="72.0" text="SNACK" />
+                                </children>
+                            </HBox>
+                        </children>
                         <HBox.margin>
-                            <Insets bottom="12.0" left="16.0" />
+                            <Insets left="16.0" />
                         </HBox.margin>
-                    </TextField>
-               <Region prefHeight="38.0" prefWidth="242.0" HBox.hgrow="ALWAYS" />
-               <Button fx:id="btnAdd" mnemonicParsing="false" onAction="#onAdd" prefHeight="26.0" prefWidth="160.0" text="+ Create New Product">
-                  <HBox.margin>
-                     <Insets right="12.0" />
-                  </HBox.margin></Button>
+                    </VBox>
+                    <Region prefHeight="60.0" prefWidth="185.0" HBox.hgrow="ALWAYS" />
+                    <Button fx:id="btnAdd" mnemonicParsing="false" onAction="#onAdd" prefHeight="26.0" prefWidth="160.0" text="+ Create New Product">
+                        <HBox.margin>
+                            <Insets right="12.0" />
+                        </HBox.margin>
+                    </Button>
                 </children>
             </HBox>
         </VBox>
@@ -61,32 +76,33 @@
     
     <bottom>
         <HBox fx:id="menuCart" alignment="CENTER_LEFT" managed="false" prefHeight="55.0" prefWidth="600.0" spacing="12.0" visible="false" BorderPane.alignment="TOP_LEFT">
-         <HBox alignment="CENTER_LEFT" prefHeight="55.0" prefWidth="140.0">
-            <children>
-               <Label text="Quantity:">
-                  <HBox.margin>
-                     <Insets left="12.0" right="12.0" />
-                  </HBox.margin>
-               </Label>
-               <Label fx:id="lblquantity" text="0" />
-            </children>
-         </HBox>
-         <HBox alignment="CENTER_LEFT" layoutX="10.0" layoutY="10.0" prefHeight="55.0" prefWidth="188.0">
-            <children>
-               <Label text="Total Amount">
-                  <HBox.margin>
-                     <Insets right="12.0" />
-                  </HBox.margin>
-               </Label>
-               <Label fx:id="lbltotal" text="0" />
-            </children>
-         </HBox>
-         <Region prefHeight="55.0" prefWidth="125.0" HBox.hgrow="ALWAYS" />
+            <HBox alignment="CENTER_LEFT" prefHeight="55.0" >
+                <children>
+                    <Label text="Quantity:">
+                        <HBox.margin>
+                            <Insets left="12.0" right="12.0" />
+                        </HBox.margin>
+                    </Label>
+                    <Label fx:id="lblquantity" text="0" />
+                </children>
+            </HBox>
+            <HBox alignment="CENTER_LEFT" layoutX="10.0" layoutY="10.0" prefHeight="55.0" prefWidth="188.0">
+                <children>
+                    <Label text="Total Amount">
+                        <HBox.margin>
+                            <Insets right="12.0" />
+                        </HBox.margin>
+                    </Label>
+                    <Label fx:id="lbltotal" text="0"
+                           />
+                </children>
+            </HBox>
+            <Region prefHeight="55.0" prefWidth="125.0" HBox.hgrow="ALWAYS" />
             <Button fx:id="btnDetail" onAction="#onViewDetail" prefHeight="38.0" prefWidth="78.0" text="View Detail" />
-         <Button fx:id="btnCancel" layoutX="210.0" layoutY="10.0" onAction="#onCancel" prefHeight="37.0" prefWidth="84.0" text="Cancel" />
-         <BorderPane.margin>
-            <Insets right="12.0" />
-         </BorderPane.margin>
+            <Button fx:id="btnCancel" layoutX="210.0" layoutY="10.0" onAction="#onCancel" prefHeight="37.0" prefWidth="84.0" text="Cancel" />
+            <BorderPane.margin>
+                <Insets right="12.0" />
+            </BorderPane.margin>
         </HBox>
     </bottom>
 </BorderPane>

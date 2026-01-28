@@ -1,0 +1,149 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.scene.chart.BarChart?>
+<?import javafx.scene.chart.CategoryAxis?>
+<?import javafx.scene.chart.NumberAxis?>
+<?import javafx.scene.chart.PieChart?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.control.TableColumn?>
+<?import javafx.scene.control.TableView?>
+<?import javafx.scene.layout.AnchorPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Priority?>
+<?import javafx.scene.layout.Region?>
+<?import javafx.scene.layout.VBox?>
+<?import java.lang.String?>
+<?import javafx.scene.control.ComboBox?>
+<?import javafx.scene.text.Font?>
+<?import java.net.URL?>
+<?import javafx.scene.control.ScrollPane?>
+
+
+<AnchorPane xmlns="http://javafx.com/javafx"
+            xmlns:fx="http://javafx.com/fxml"
+            fx:controller="com.ckid.DashboardController"
+            styleClass="dashboard-root"
+            
+>
+
+    <stylesheets>
+        <URL value="@../styles/dashboard.css" />
+    </stylesheets>
+    
+    <ScrollPane fitToWidth="true"
+                pannable="true"
+                AnchorPane.topAnchor="0"
+                AnchorPane.bottomAnchor="0"
+                AnchorPane.leftAnchor="0"
+                AnchorPane.rightAnchor="0">
+        <content>
+            <VBox 
+                spacing="16" >
+
+                <!-- ===== Title ===== -->
+                <HBox spacing="10" styleClass="header-bar">
+                    <Label text="Dashboard" styleClass="page-title"/>
+                    <Region HBox.hgrow="ALWAYS"/>
+                    <!--<Label fx:id="lblRange" text="Last 30 days" styleClass="chip"/>-->
+                </HBox>
+
+                <!-- ===================== SECTION 1: Summary cards ===================== -->
+                <HBox spacing="16">
+                    <VBox spacing="6" HBox.hgrow="ALWAYS" styleClass="card-1">
+                        <Label text="Today's Revenue" styleClass="card-title"/>
+                        <Label fx:id="lblRevenueToday" text="0 đ" styleClass="card-number"/>
+                        <!--<Label fx:id="lblRevenueHint" text="Up to now" styleClass="card-sub"/>-->
+                    </VBox>
+
+                    <VBox spacing="6" HBox.hgrow="ALWAYS" styleClass="card-1">
+                        <Label text="Today's Orders" styleClass="card-title"/>
+                        <Label fx:id="lblOrdersToday" text="0" styleClass="card-number"/>
+                        <!--<Label fx:id="lblOrdersHint" text="Total orders today" styleClass="card-sub"/>-->
+                    </VBox>
+
+                    <VBox spacing="6" HBox.hgrow="ALWAYS" styleClass="card-1">
+                        <Label text="New Customers" styleClass="card-title"/>
+                        <Label fx:id="lblNewCustomers7d" text="0" styleClass="card-number"/>
+                        <Label text="In the last 7 days" styleClass="card-sub"/>
+                    </VBox>
+                </HBox>
+
+                <!-- ===================== SECTION 2: BarChart revenue 30 days ===================== -->
+                <VBox spacing="10" styleClass="card">
+                    <HBox spacing="10" styleClass="header-bar">
+                        <!--<Label text="Dashboard" styleClass="page-title"/>-->
+                        <Region HBox.hgrow="ALWAYS"/>
+                        <ComboBox fx:id="cbRevenueRange"
+                                  prefWidth="160"
+                                  styleClass="chip-combo"/>
+                    </HBox>
+
+
+                    <BarChart fx:id="barRevenue30d"
+                              prefHeight="260"
+                              animated="false"
+                              legendVisible="false"
+                              categoryGap="8"
+                              barGap="2"
+                              styleClass="chart">
+                        <xAxis>
+                            <CategoryAxis fx:id="xDayAxis" label="Day"/>
+                        </xAxis>
+                        <yAxis>
+                            <NumberAxis fx:id="yRevenueAxis" label="Revenue"/>
+                        </yAxis>
+                    </BarChart>
+                </VBox>
+
+                <!-- ===================== SECTION 3: Pie + Ranking table ===================== -->
+                <HBox spacing="16">
+                    <!-- Pie card -->
+                    <VBox spacing="10" HBox.hgrow="ALWAYS" styleClass="card">
+                        <HBox styleClass="section-header">
+                            <Label text="Orders by Category" styleClass="section-title"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Label fx:id="lblPieHint" text="(quantity)" styleClass="muted-text"/>
+                        </HBox>
+
+                        <PieChart fx:id="pieOrdersByCategory"
+                                  labelsVisible="false"
+                                  legendVisible="true"
+                                  legendSide="RIGHT"
+                                  startAngle="90"
+                                  clockwise="true"
+                                  styleClass="chart"
+                          
+                        />
+                
+                    </VBox>
+
+                    <!-- Ranking table card -->
+                    <VBox spacing="10" HBox.hgrow="ALWAYS" styleClass="card">
+                        <HBox styleClass="section-header">
+                            <Label text="Top Products (by Order Quantity)" styleClass="section-title"/>
+                            <Region HBox.hgrow="ALWAYS"/>
+                            <Label fx:id="lblRankHint" text="(ranking)" styleClass="muted-text"/>
+                        </HBox>
+
+                        <TableView fx:id="tbProductRanking" prefHeight="260" styleClass="table">
+                            <columns>
+                                <TableColumn fx:id="colRank" text="#" prefWidth="50"/>
+                                <TableColumn fx:id="colProductName" text="Product Name" prefWidth="260"/>
+                                <TableColumn fx:id="colOrderQty" text="Orders" prefWidth="120"/>
+                            </columns>
+                        </TableView>
+
+                        <Label fx:id="lblTableFooter"
+                               text="Ranking based on total order quantity per product name."
+                               styleClass="muted-text"/>
+                    </VBox>
+                </HBox>
+
+            </VBox>
+        </content>
+        
+    </ScrollPane>
+
+   
+</AnchorPane>

@@ -15,26 +15,40 @@ import java.math.BigDecimal;
 
 public class EmployeesADDController {
 
-    @FXML private TextField idField;
-    @FXML private TextField nameField;
-    @FXML private ComboBox<String> roleComboBox;
-    @FXML private ComboBox<String> statusComboBox;
-    @FXML private TextField phoneField;
-    @FXML private TextField emailField;
-    @FXML private DatePicker hireDatePicker;
-    @FXML private TextField salaryField;
-    @FXML private TextField userField;
-    @FXML private PasswordField passwordField;
-    @FXML private TextField passwordTextField;
-    @FXML private ImageView employeeImageView;
+    private TextField idField;
+    @FXML
+    private TextField nameField;
+    @FXML
+    private ComboBox<String> roleComboBox;
+    @FXML
+    private ComboBox<String> statusComboBox;
+    @FXML
+    private TextField phoneField;
+    @FXML
+    private TextField emailField;
+    @FXML
+    private DatePicker hireDatePicker;
+    @FXML
+    private TextField salaryField;
+    @FXML
+    private TextField userField;
+    @FXML
+    private PasswordField passwordField;
+    @FXML
+    private TextField passwordTextField;
+    @FXML
+    private ImageView employeeImageView;
 
     private File selectedImageFile;
     private final EmployeeDAO dao = new EmployeeDAO();
+    @FXML
+    private Button btnClose;
+    @FXML
+    private Button btnChooseImage;
 
     // ================= INIT =================
-    @FXML
     public void initialize() {
-        roleComboBox.getItems().addAll("ADMIN", "LEADER", "STAFF");
+        roleComboBox.getItems().addAll("LEADER", "STAFF");
         statusComboBox.getItems().addAll("ACTIVE", "INACTIVE");
         statusComboBox.setValue("ACTIVE");
     }
@@ -44,9 +58,10 @@ public class EmployeesADDController {
     private void ChooseImage(ActionEvent e) {
         FileChooser fc = new FileChooser();
         fc.getExtensionFilters().add(
-            new FileChooser.ExtensionFilter("Image Files", "*.png", "*.jpg", "*.jpeg")
+                new FileChooser.ExtensionFilter("Image Files", "*.png", "*.jpg", "*.jpeg")
         );
-        File file = fc.showOpenDialog(idField.getScene().getWindow());
+        Stage stage = (Stage) btnChooseImage.getScene().getWindow();
+        File file = fc.showOpenDialog(stage);
         if (file != null) {
             selectedImageFile = file;
             employeeImageView.setImage(new Image(file.toURI().toString()));
@@ -56,20 +71,24 @@ public class EmployeesADDController {
     // ================= SAVE =================
     @FXML
     private void SaveEmployee(ActionEvent e) {
-        if (!validate()) return;
+        if (!validate()) {
+            return;
+        }
+
+        String newId = dao.generateNextEmployeeId();
 
         Employees emp = new Employees(
-            idField.getText().trim(),
-            nameField.getText().trim(),
-            selectedImageFile.getAbsolutePath(),
-            roleComboBox.getValue(),
-            phoneField.getText().trim(),
-            emailField.getText().trim(),
-            hireDatePicker.getValue(),
-            new BigDecimal(salaryField.getText().trim()),
-            statusComboBox.getValue(),
-            userField.getText().trim(),
-            passwordField.getText().trim()
+                newId,
+                nameField.getText().trim(),
+                selectedImageFile.getAbsolutePath(),
+                roleComboBox.getValue(),
+                phoneField.getText().trim(),
+                emailField.getText().trim(),
+                hireDatePicker.getValue(),
+                new BigDecimal(salaryField.getText().trim()),
+                statusComboBox.getValue(),
+                userField.getText().trim(),
+                passwordField.getText().trim()
         );
 
         if (dao.addEmployee(emp)) {
@@ -82,17 +101,6 @@ public class EmployeesADDController {
 
     // ================= VALIDATE =================
     private boolean validate() {
-
-        String id = idField.getText().trim();
-        if (!id.matches("EMP\\d{3}")) {
-            alert("Employee ID must be EMP + 3 digits (e.g. EMP001)");
-            return false;
-        }
-
-        if (dao.isEmployeeIdExists(id)) {
-            alert("Employee ID already exists");
-            return false;
-        }
 
         if (nameField.getText().isBlank()) {
             alert("Name cannot be empty");
@@ -169,7 +177,8 @@ public class EmployeesADDController {
     }
 
     private void close() {
-        ((Stage) idField.getScene().getWindow()).close();
+        Stage stage = (Stage) btnClose.getScene().getWindow();
+        stage.close();
     }
 
     private void alert(String msg) {

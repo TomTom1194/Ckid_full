@@ -1,9 +1,182 @@
-/*
- * Empty Stylesheet file.
- */
+
 
 .mainFxmlClass {
+    -fx-font-family: "Open Sans", "System";
+    -fx-background-color: #f7f3ee;
+}
 
+/* ===== Top title ===== */
+.mainFxmlClass > .label {
+    -fx-text-fill: #2b2b2b;
 }
 
 
+.page-title {
+    -fx-font-size: 24px;
+    -fx-font-weight: 800;
+    -fx-text-fill: -text;
+
+    /* background */
+    -fx-background-color: white;
+    -fx-background-radius: 10;
+
+    /* border coffee */
+    -fx-border-color: #7f5539;
+    -fx-border-width: 1.2;
+    -fx-border-radius: 10;
+
+    /* spacing */
+    -fx-padding: 10 16 10 16;
+}
+
+
+/* ===== Date filter bar ===== */
+.date_pk {
+    -fx-background-color: white;
+    -fx-background-radius: 14px;
+    -fx-border-radius: 14px;
+    -fx-border-color: #e6ded6;
+    -fx-border-width: 1px;
+    -fx-padding: 10px 12px 10px 12px;
+
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.08), 12, 0.2, 0, 2);
+}
+
+.date_pk .label {
+    -fx-text-fill: #2b2b2b;
+    -fx-font-size: 13px;
+    -fx-font-weight: 700;
+}
+
+/* ===== DatePicker ===== */
+.date-picker {
+    -fx-background-color: white;
+    -fx-background-radius: 10px;
+    -fx-border-radius: 10px;
+    -fx-border-color: #111111;
+    -fx-border-width: 1px;
+}
+
+.date-picker .text-field {
+    -fx-background-color: transparent;
+    -fx-padding: 8px 10px 8px 10px;
+    -fx-font-size: 13px;
+}
+
+.date-picker:focused,
+.date-picker:showing {
+    -fx-border-color: #7f5539;
+    -fx-effect: dropshadow(gaussian, rgba(127,85,57,0.25), 10, 0.2, 0, 0);
+}
+
+/* popup calendar */
+.date-picker-popup {
+    -fx-background-color: white;
+    -fx-border-color: #e6ded6;
+    -fx-border-width: 1px;
+}
+
+/* ===== TableView ===== */
+.table-view {
+    -fx-background-color: transparent;
+    -fx-border-color: #e6ded6;
+    -fx-border-width: 1px;
+    -fx-border-radius: 14px;
+    -fx-background-radius: 14px;
+}
+
+.table-view .column-header-background {
+    -fx-background-color: #7f5539;
+    -fx-background-radius: 14px 14px 0 0;
+    -fx-padding: 8px 0 8px 0;
+}
+
+.table-view .column-header,
+.table-view .filler {
+    -fx-background-color: transparent;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: white;
+    -fx-font-weight: 800;
+    -fx-font-size: 12.5px;
+}
+
+.table-row-cell {
+    -fx-background-color: white;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: #fbf7f3;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #efe2d6;
+}
+
+.table-cell {
+    -fx-padding: 9px 10px 9px 10px;
+    -fx-text-fill: #2b2b2b;
+    -fx-font-size: 12.5px;
+}
+
+/* remove focus borders */
+.table-view:focused,
+.table-row-cell:filled:focused,
+.table-row-cell:filled:selected:focused {
+    -fx-background-insets: 0;
+    -fx-background-radius: 0;
+}
+
+/* ===== Bottom info bar ===== */
+.header {
+    -fx-background-color: white;
+    -fx-background-radius: 14px 14px 0 0;
+    -fx-border-radius: 14px 14px 0 0;
+    -fx-border-color: #e6ded6;
+    -fx-border-width: 1px 0 0 0;
+
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.06), 10, 0.2, 0, -2);
+}
+
+.header .label {
+    -fx-text-fill: #2b2b2b;
+    -fx-font-size: 13px;
+    -fx-font-weight: 700;
+}
+
+/* ===== Footer paging labels ===== */
+#lblPage, #lalTotal {
+    -fx-text-fill: #2b2b2b;
+    -fx-font-size: 13px;
+    -fx-font-weight: 700;
+}
+
+/* ===== Buttons ===== */
+.button {
+    -fx-font-family: "Open Sans", "System";
+    -fx-font-size: 13px;
+    -fx-font-weight: 800;
+    -fx-background-radius: 10px;
+    -fx-border-radius: 10px;
+    -fx-cursor: hand;
+}
+
+/* View Detail button: key color */
+.header .button {
+    -fx-background-color: #7f5539;
+    -fx-text-fill: white;
+    -fx-border-color: #7f5539;
+    -fx-border-width: 1px;
+    -fx-padding: 8px 14px 8px 14px;
+}
+
+.header .button:hover {
+    -fx-background-color: #6e4b33;
+    -fx-border-color: #6e4b33;
+}
+
+.header .button:pressed {
+    -fx-background-color: #5f402c;
+    -fx-border-color: #5f402c;
+}

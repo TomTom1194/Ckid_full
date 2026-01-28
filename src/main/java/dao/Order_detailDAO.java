@@ -6,9 +6,12 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Timestamp;
+import java.time.LocalDateTime;
 import javafx.collections.FXCollections;
 import javafx.collections.ObservableList;
 import model.OrderItem;
+import model.Voucher;
 
 public class Order_detailDAO {
 
@@ -77,6 +80,8 @@ public class Order_detailDAO {
 
         return BigDecimal.ZERO;
     }
+    
+    
     
     
 }

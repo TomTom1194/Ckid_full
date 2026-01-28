@@ -24,6 +24,8 @@ import model.Product;
 
 import java.net.URL;
 import java.util.ResourceBundle;
+import javafx.collections.FXCollections;
+import javafx.scene.control.ComboBox;
 
 public class Product_addController implements Initializable {
 
@@ -32,12 +34,11 @@ public class Product_addController implements Initializable {
     @FXML
     private Button btnUploadImage;
 
-    @FXML
-    private TextField proID;
+//    @FXML
+//    private TextField proID;
     @FXML
     private TextField nameproduct;
-    @FXML
-    private TextField category;
+//    private TextField category;
     @FXML
     private TextArea desc;
     @FXML
@@ -53,10 +54,15 @@ public class Product_addController implements Initializable {
     private final ProductDAO productDAO = new ProductDAO();
 
     private File selectedImageFile; // file người dùng chọn
+    @FXML
+    private ComboBox<String> cbCategory;
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
-        // nothing
+        cbCategory.setItems(FXCollections.observableArrayList(
+                "MILK TEA", "COFFEE", "JUICE", "SMOOTHIE", "CAKE", "SNACK"
+        ));
+        cbCategory.setEditable(false);
     }
 
     @FXML
@@ -85,59 +91,64 @@ public class Product_addController implements Initializable {
 
     @FXML
     private void onSave(ActionEvent event) {
-        String id = proID.getText() == null ? "" : proID.getText().trim();
-        String name = nameproduct.getText() == null ? "" : nameproduct.getText().trim();
-        String cate = category.getText() == null ? "" : category.getText().trim();
-        String des = desc.getText() == null ? "" : desc.getText().trim();
 
-        if (id.isEmpty()) {
-            new Alert(AlertType.WARNING, "Product ID cannot be empty").show();
+        // 1) Validate category bắt buộc
+        String cate = cbCategory.getValue() == null ? "" : cbCategory.getValue().trim();
+        if (cate.isEmpty()) {
+            new Alert(AlertType.WARNING, "Please choose a category!").show();
             return;
         }
+
+        // 2) Validate name/desc/price như bạn đang làm
+        String name = nameproduct.getText() == null ? "" : nameproduct.getText().trim();
+
+        String des = desc.getText() == null ? "" : desc.getText().trim();
+
         if (name.isEmpty()) {
             new Alert(AlertType.WARNING, "Name cannot be empty").show();
             return;
         }
 
+        if (productDAO.existsByName(name)) {
+            new Alert(Alert.AlertType.WARNING, "Product name already exists! Please choose another name.").show();
+            return;
+        }
+
         BigDecimal m, l;
         try {
-            String mTxt = priceM.getText().trim();
-            String lTxt = priceL.getText().trim();
+            String mTxt = priceM.getText() == null ? "" : priceM.getText().trim();
+            String lTxt = priceL.getText() == null ? "" : priceL.getText().trim();
 
             if (mTxt.isEmpty() || lTxt.isEmpty()) {
-                new Alert(Alert.AlertType.WARNING,
-                        "Please enter price for size (M and L)").show();
+                new Alert(AlertType.WARNING, "Please enter price for size (M and L)").show();
                 return;
             }
 
-            if (!mTxt.isEmpty()) {
-                m = new BigDecimal(mTxt);
-                if (m.signum() <= 0) {
-                    throw new NumberFormatException();
-                }
-            } else {
-                m = null;
+            m = new BigDecimal(mTxt);
+            l = new BigDecimal(lTxt);
+
+            if (m.signum() <= 0 || l.signum() <= 0) {
+                throw new NumberFormatException();
             }
 
-            if (!lTxt.isEmpty()) {
-                l = new BigDecimal(lTxt);
-                if (l.signum() <= 0) {
-                    throw new NumberFormatException();
-                }
-            } else {
-                l = null;
-            }
-
-        } catch (NumberFormatException e) {
-            new Alert(Alert.AlertType.ERROR,
-                    "Price must be a number greater than 0.").show();
+        } catch (Exception e) {
+            new Alert(AlertType.ERROR, "Price must be a number greater than 0.").show();
             return;
         }
+
+        String prefix = categoryPrefix(cate);
+        if (prefix.isEmpty()) {
+            new Alert(AlertType.ERROR, "Category prefix not configured!").show();
+            return;
+        }
+
+        int next = productDAO.getNextProductNumber(prefix);
+        String id = prefix + String.format("%03d", next);   // MI001, CO014...
 
         Alert confirm = new Alert(AlertType.CONFIRMATION);
         confirm.setTitle("Confirm");
         confirm.setHeaderText("Add product?");
-        confirm.setContentText(id + " - " + name);
+        confirm.setContentText(id + " - " + name + " (" + cate + ")");
 
         Optional<ButtonType> rs = confirm.showAndWait();
         if (rs.isEmpty() || rs.get() != ButtonType.OK) {
@@ -147,55 +158,26 @@ public class Product_addController implements Initializable {
         Product p = new Product(id, name, null, cate, des);
 
         if (selectedImageFile != null && selectedImageFile.exists()) {
-            try {
-                Path uploadDir = Path.of(System.getProperty("user.dir"), "uploads");
-                Files.createDirectories(uploadDir);
-
-                // lấy extension từ file thật
-                String original = selectedImageFile.getName();
-                String ext = "";
-                int dot = original.lastIndexOf('.');
-                if (dot >= 0) {
-                    ext = original.substring(dot);
-                }
-
-                // đổi tên để tránh cache + trùng
-                String savedName = id + "_" + System.currentTimeMillis() + ext;
-
-                Path target = uploadDir.resolve(savedName);
-                Files.copy(selectedImageFile.toPath(), target, StandardCopyOption.REPLACE_EXISTING);
-
-                p.setImage(savedName);
-
-            } catch (Exception ex) {
-                ex.printStackTrace();
-                new Alert(AlertType.ERROR, "Copy image failed!").show();
-                return;
-            }
+            p.setImage(selectedImageFile.getAbsolutePath()); 
         }
 
+        // 6) Insert product + size
         boolean ok = productDAO.addProduct(p);
         if (!ok) {
-            new Alert(AlertType.ERROR, "Add product failed! (ID may already exist)").show();
+            new Alert(AlertType.ERROR, "Add product failed!").show();
             return;
         }
 
-        // save sizes
         boolean okSize = true;
-        if (m != null) {
-            okSize &= productDAO.upsertProductSize(id, Product.Size.M, m);
-        }
-        if (l != null) {
-            okSize &= productDAO.upsertProductSize(id, Product.Size.L, l);
-        }
+        okSize &= productDAO.upsertProductSize(id, Product.Size.M, m);
+        okSize &= productDAO.upsertProductSize(id, Product.Size.L, l);
 
         if (okSize) {
-            new Alert(AlertType.INFORMATION, "Add product successful!").showAndWait();
+            new Alert(AlertType.INFORMATION, "Add product successful!\nProduct ID: " + id).showAndWait();
         } else {
-            new Alert(AlertType.WARNING, "Product added, but saving sizes failed!").showAndWait();
+            new Alert(AlertType.WARNING, "Product added, but saving sizes failed!\nProduct ID: " + id).showAndWait();
         }
 
-        // close window
         ((Stage) btnSave.getScene().getWindow()).close();
     }
 
@@ -203,4 +185,29 @@ public class Product_addController implements Initializable {
     private void onCancel(ActionEvent event) {
         ((Stage) btnCancel.getScene().getWindow()).close();
     }
+
+    private String categoryPrefix(String category) {
+        if (category == null) {
+            return "";
+        }
+
+        String c = category.trim().toUpperCase();
+        switch (c) {
+            case "MILK TEA":
+                return "MI";
+            case "COFFEE":
+                return "CO";
+            case "JUICE":
+                return "JU";
+            case "SMOOTHIE":
+                return "SM";
+            case "CAKE":
+                return "CA";
+            case "SNACK":
+                return "SN";
+            default:
+                return "";
+        }
+    }
+
 }

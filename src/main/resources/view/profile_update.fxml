@@ -1,0 +1,54 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.scene.control.*?>
+<?import javafx.scene.layout.*?>
+<?import javafx.scene.text.Font?>
+
+<AnchorPane prefHeight="300" prefWidth="360"
+            xmlns="http://javafx.com/javafx/25"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.ckid.ProfileUpdateController"
+            stylesheets="/styles/Profile_update.css"
+>
+
+    <VBox spacing="15" alignment="CENTER"
+          AnchorPane.topAnchor="20"
+          AnchorPane.leftAnchor="20"
+          AnchorPane.rightAnchor="20">
+
+        <Label text="CHANGE PASSWORD">
+            <font>
+                <Font size="18"/>
+            </font>
+        </Label>
+
+        <GridPane hgap="12" vgap="12" alignment="CENTER">
+            <columnConstraints>
+                <ColumnConstraints minWidth="120"/>
+                <ColumnConstraints minWidth="180"/>
+            </columnConstraints>
+
+            <Label text="Old Password:" GridPane.rowIndex="0" GridPane.columnIndex="0"/>
+            <PasswordField fx:id="oldPassField"
+                           GridPane.rowIndex="0" GridPane.columnIndex="1"/>
+
+            <Label text="New Password:" GridPane.rowIndex="1" GridPane.columnIndex="0"/>
+            <PasswordField fx:id="newPassField"
+                           GridPane.rowIndex="1" GridPane.columnIndex="1"/>
+
+            <Label text="Confirm Password:" GridPane.rowIndex="2" GridPane.columnIndex="0"/>
+            <PasswordField fx:id="confirmPassField"
+                           GridPane.rowIndex="2" GridPane.columnIndex="1"/>
+        </GridPane>
+
+        <HBox spacing="15" alignment="CENTER">
+            <Button text="Confirm" prefWidth="90"
+                    onAction="#handleChangePassword"/>
+            <Button text="Close" prefWidth="90"
+                    onAction="#handleClose"/>
+        </HBox>
+
+        <Label fx:id="errorLabel" textFill="RED"/>
+
+    </VBox>
+</AnchorPane>

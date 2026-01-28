@@ -21,13 +21,13 @@ public class ProductDAO {
     public ObservableList<Product> findAllWithSizes() {
         ObservableList<Product> result = FXCollections.observableArrayList();
 
-         String sql
-            = "SELECT p.product_id, p.name, p.image, p.category, p.description, "
-            + "       ps.size, ps.price "
-            + "FROM product p "
-            + "LEFT JOIN product_size ps ON ps.product_id = p.product_id "
-            + "WHERE p.is_active = 1 "
-            + "ORDER BY p.product_id";
+        String sql
+                = "SELECT p.product_id, p.name, p.image, p.category, p.description, "
+                + "       ps.size, ps.price "
+                + "FROM product p "
+                + "LEFT JOIN product_size ps ON ps.product_id = p.product_id "
+                + "WHERE p.is_active = 1 "
+                + "ORDER BY p.product_id";
 
         Map<String, Product> map = new LinkedHashMap<>();
 
@@ -73,7 +73,7 @@ public class ProductDAO {
                 + "       ps.size, ps.price "
                 + "FROM product p "
                 + "LEFT JOIN product_size ps ON ps.product_id = p.product_id "
-                + "WHERE p.category = ? "
+                + "WHERE p.is_active = 1 AND p.category = ? "
                 + "ORDER BY p.product_id";
 
         Map<String, Product> map = new LinkedHashMap<>();
@@ -287,6 +287,166 @@ public class ProductDAO {
             ps.setString(1, productId);
             return ps.executeUpdate() > 0;
 
+        } catch (Exception e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
+    public int getNextProductNumber(String prefix) {
+        if (prefix == null || prefix.isBlank()) {
+            return 1;
+        }
+
+        String sql
+                = "SELECT MAX(CAST(SUBSTRING(product_id, 3) AS UNSIGNED)) AS max_num "
+                + "FROM product "
+                + "WHERE product_id LIKE ?";
+
+        try (Connection con = getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setString(1, prefix.trim().toUpperCase() + "%");
+
+            try (ResultSet rs = ps.executeQuery()) {
+                if (rs.next()) {
+                    int max = rs.getInt("max_num"); // null => 0
+                    return max + 1;
+                }
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+        return 1;
+    }
+
+    public boolean existsByName(String name) {
+        if (name == null || name.isBlank()) {
+            return false;
+        }
+
+        String sql = "SELECT 1 FROM product WHERE LOWER(name) = LOWER(?) LIMIT 1";
+
+        try (Connection con = getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setString(1, name.trim());
+
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next();
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
+    public ObservableList<Product> searchByNameWithSizes(String keyword) {
+        ObservableList<Product> result = FXCollections.observableArrayList();
+
+        String sql
+                = "SELECT p.product_id, p.name, p.image, p.category, p.description, "
+                + "       ps.size, ps.price "
+                + "FROM product p "
+                + "LEFT JOIN product_size ps ON ps.product_id = p.product_id "
+                + "WHERE p.is_active = 1 AND LOWER(p.name) LIKE LOWER(?) "
+                + "ORDER BY p.product_id";
+
+        Map<String, Product> map = new LinkedHashMap<>();
+
+        try (Connection con = getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setString(1, "%" + keyword.trim() + "%");
+
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    String productId = rs.getString("product_id");
+
+                    Product p = map.get(productId);
+                    if (p == null) {
+                        p = new Product(
+                                productId,
+                                rs.getString("name"),
+                                rs.getString("image"),
+                                rs.getString("category"),
+                                rs.getString("description")
+                        );
+                        map.put(productId, p);
+                    }
+
+                    String sizeStr = rs.getString("size");
+                    BigDecimal price = rs.getBigDecimal("price");
+                    if (sizeStr != null && price != null) {
+                        p.putPrice(Product.Size.valueOf(sizeStr), price);
+                    }
+                }
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        result.addAll(map.values());
+        return result;
+    }
+
+    public ObservableList<Product> searchByCategoryAndNameWithSizes(String category, String keyword) {
+        ObservableList<Product> result = FXCollections.observableArrayList();
+
+        String sql
+                = "SELECT p.product_id, p.name, p.image, p.category, p.description, "
+                + "       ps.size, ps.price "
+                + "FROM product p "
+                + "LEFT JOIN product_size ps ON ps.product_id = p.product_id "
+                + "WHERE p.is_active = 1 AND p.category = ? AND LOWER(p.name) LIKE LOWER(?) "
+                + "ORDER BY p.product_id";
+
+        Map<String, Product> map = new LinkedHashMap<>();
+
+        try (Connection con = getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setString(1, category);
+            ps.setString(2, "%" + keyword.trim() + "%");
+
+            try (ResultSet rs = ps.executeQuery()) {
+                while (rs.next()) {
+                    String productId = rs.getString("product_id");
+
+                    Product p = map.get(productId);
+                    if (p == null) {
+                        p = new Product(
+                                productId,
+                                rs.getString("name"),
+                                rs.getString("image"),
+                                rs.getString("category"),
+                                rs.getString("description")
+                        );
+                        map.put(productId, p);
+                    }
+
+                    String sizeStr = rs.getString("size");
+                    BigDecimal price = rs.getBigDecimal("price");
+                    if (sizeStr != null && price != null) {
+                        p.putPrice(Product.Size.valueOf(sizeStr), price);
+                    }
+                }
+            }
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+
+        result.addAll(map.values());
+        return result;
+    }
+
+    public boolean existsByNameExceptId(String name, String excludeId) {
+        String sql = "SELECT 1 FROM product WHERE LOWER(name)=LOWER(?) AND product_id <> ? LIMIT 1";
+        try (Connection con = getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setString(1, name.trim());
+            ps.setString(2, excludeId);
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next();
+            }
         } catch (Exception e) {
             e.printStackTrace();
             return false;

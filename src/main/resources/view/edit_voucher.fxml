@@ -6,7 +6,8 @@
 
 <VBox xmlns:fx="http://javafx.com/fxml"
       fx:controller="com.ckid.EditVoucherController"
-      spacing="12">
+      spacing="12"
+      stylesheets="@/styles/edit_voucher.css">
 
     
     <padding>

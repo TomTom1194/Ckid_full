@@ -8,14 +8,27 @@
 <?import javafx.scene.layout.*?>
 
 <BorderPane xmlns:fx="http://javafx.com/fxml"
-            fx:controller="com.ckid.EmployeeRootController">
+            fx:controller="com.ckid.EmployeeRootController"
+            stylesheets="/styles/employee_root.css"
+>
 
+  
     <top>
-        <!-- toolbar / menu -->
         <HBox spacing="10" style="-fx-padding:10;">
-            <Button fx:id="employeeBtn" text="Employee" onAction="#goEmployee"/>
-            <Button fx:id="workingTimeBtn" text="Working Time" onAction="#goWorkingTime"/>
-            <Button fx:id="payrollBtn" text="Payroll" onAction="#goPayroll"/>
+            <Button fx:id="employeeBtn"
+                    text="Employee"
+                    onAction="#goEmployee"
+                    styleClass="menu-button"/>
+
+            <Button fx:id="workingTimeBtn"
+                    text="Working Time"
+                    onAction="#goWorkingTime"
+                    styleClass="menu-button"/>
+
+            <Button fx:id="payrollBtn"
+                    text="Payroll"
+                    onAction="#goPayroll"
+                    styleClass="menu-button"/>
         </HBox>
     </top>
 

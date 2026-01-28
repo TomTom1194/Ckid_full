@@ -1,7 +1,158 @@
-/*
- * Empty Stylesheet file.
- */
+/* =========================
+   ROOT
+========================= */
+.root {
+    -fx-font-family: "Segoe UI", "Inter", sans-serif;
+    -fx-background-color: #f7f3ef;
+}
 
-.mainFxmlClass {
+/* =========================
+   LABEL
+========================= */
+.label {
+    -fx-text-fill: #4b2e1e;
+    -fx-font-size: 13px;
+}
 
+.label:title {
+    -fx-font-size: 22px;
+    -fx-font-weight: bold;
+}
+
+/* =========================
+   TEXT FIELD / PASSWORD
+========================= */
+.text-field,
+.password-field {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #c8b6a6;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+    -fx-padding: 6 10;
+    -fx-text-fill: #3a2417;
+}
+
+.text-field:focused,
+.password-field:focused {
+    -fx-border-color: #8b5a2b;
+    -fx-border-width: 1.5;
+}
+
+/* =========================
+   COMBO BOX
+========================= */
+.combo-box {
+    -fx-background-color: #ffffff;
+    -fx-border-color: #c8b6a6;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+}
+
+.combo-box:focused {
+    -fx-border-color: #8b5a2b;
+}
+
+.combo-box .list-cell {
+    -fx-text-fill: #3a2417;
+}
+
+/* dropdown */
+.combo-box-popup .list-view {
+    -fx-background-color: #fffaf5;
+    -fx-border-color: #c8b6a6;
+}
+
+.combo-box-popup .list-cell:hover {
+    -fx-background-color: #e6d3b1;
+}
+
+/* =========================
+   BUTTON
+========================= */
+.button {
+    -fx-background-color: #8b5a2b;
+    -fx-text-fill: white;
+    -fx-background-radius: 10;
+    -fx-padding: 6 16;
+    -fx-font-weight: bold;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: #75471f;
+}
+
+.button:pressed {
+    -fx-background-color: #5e3718;
+}
+
+/* =========================
+   TABLE VIEW
+========================= */
+.table-view {
+    -fx-background-color: transparent;
+    -fx-border-color: #c8b6a6;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+}
+
+/* header */
+.table-view .column-header-background {
+    -fx-background-color: #8b5a2b;
+    -fx-background-radius: 12 12 0 0;
+}
+
+.table-view .column-header,
+.table-view .filler {
+    -fx-background-color: transparent;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+/* rows */
+.table-row-cell {
+    -fx-background-color: #fffaf5;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: #f3e7da;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #c69c6d;
+}
+
+.table-row-cell:selected .text {
+    -fx-fill: white;
+}
+
+/* cell */
+.table-cell {
+    -fx-padding: 6 10;
+    -fx-text-fill: #3a2417;
+}
+
+/* =========================
+   SCROLL BAR
+========================= */
+.scroll-bar:vertical .thumb,
+.scroll-bar:horizontal .thumb {
+    -fx-background-color: #c69c6d;
+    -fx-background-radius: 6;
+}
+
+.scroll-bar:vertical .track,
+.scroll-bar:horizontal .track {
+    -fx-background-color: #efe3d5;
+}
+
+/* =========================
+   TOP / BOTTOM BAR
+========================= */
+.hbox,
+.vbox {
+    -fx-spacing: 10;
 }

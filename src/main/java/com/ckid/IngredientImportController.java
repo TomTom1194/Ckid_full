@@ -1,6 +1,7 @@
 package com.ckid;
 
 import dao.IngredientsDAO;
+import dao.NotificationDAO;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
@@ -21,7 +22,8 @@ public class IngredientImportController {
     private TextField txtQuantity;
 
     private Ingredients selected;
-    private static final String EMPLOYEE_DEFAULT = "EMP001";
+//    private static final String EMPLOYEE_DEFAULT = "EMP001";
+
     @FXML
     private Button btnConfirm;
     @FXML
@@ -45,7 +47,6 @@ public class IngredientImportController {
     private void lockReadonly(TextField tf) {
         tf.setEditable(false);
         tf.setFocusTraversable(false);
-
         tf.setMouseTransparent(true);
     }
 
@@ -56,14 +57,19 @@ public class IngredientImportController {
             return;
         }
 
+        String empId = SessionController.get().getEmployeeId();
+        if (empId == null || empId.isBlank()) {
+            showError("Bạn chưa đăng nhập. Vui lòng đăng nhập lại.");
+            return;
+        }
+
         String raw = txtQuantity.getText() == null ? "" : txtQuantity.getText().trim();
         if (raw.isEmpty()) {
             showError("Vui lòng nhập số lượng.");
             return;
         }
 
-        // Import dùng int -> không nhận thập phân
-        raw = raw.replace(",", "."); // để phát hiện thập phân
+        raw = raw.replace(",", ".");
         if (raw.contains(".")) {
             showError("Số lượng nhập phải là số nguyên (vd: 1, 2, 10).");
             return;
@@ -83,12 +89,21 @@ public class IngredientImportController {
         }
 
         IngredientsDAO dao = new IngredientsDAO();
-        boolean ok = dao.importStock(selected.getIngredient_id(), qty, EMPLOYEE_DEFAULT);
+        boolean ok = dao.importStock(selected.getIngredient_id(), qty, empId);
 
         if (!ok) {
             showError("Import thất bại. Không tìm thấy nguyên liệu hoặc lỗi DB.");
             return;
         }
+
+        // 🔔 INSERT NOTIFICATION
+        new NotificationDAO().insert(
+                "IN",
+                "Nhập kho",
+                "Đã nhập " + qty + " " + selected.getUnit() + " " + selected.getName()
+                + " (" + selected.getIngredient_id() + ")",
+                selected.getIngredient_id()
+        );
 
         closeWindow();
     }

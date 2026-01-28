@@ -14,7 +14,9 @@
 
 <BorderPane xmlns="http://javafx.com/javafx/25"
             xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.ckid.CustomersController">
+            fx:controller="com.ckid.CustomersController"
+            stylesheets="@/styles/customers.css"
+>
 
     <top>
         <VBox spacing="10">
@@ -24,13 +26,15 @@
                 </padding>
 
                 <Label text="Customers Management"
-                       style="-fx-font-size:24px; -fx-font-weight:bold;"/>
+                styleClass="page-title"
+                       />
 
                 <Region HBox.hgrow="ALWAYS"/>
 
                 <Button fx:id="btnAdd"
                         text="Add New"
-                        style="-fx-font-size:14px; -fx-font-weight:bold;"/>
+                        styleClass="btn-primary"
+                        />
             </HBox>
 
             <HBox spacing="10">
@@ -68,7 +72,7 @@
                 <Insets top="10" bottom="10" left="10" right="10"/>
             </padding>
 
-            <Button fx:id="btnView" text="View Detail"/>
+            <Button fx:id="btnView" text="View Detail" styleClass="btn-primary"/>
         </HBox>
     </bottom>
 

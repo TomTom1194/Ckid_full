@@ -5,6 +5,7 @@
 <?import javafx.scene.control.ComboBox?>
 <?import javafx.scene.control.DatePicker?>
 <?import javafx.scene.control.Label?>
+<?import javafx.scene.control.PasswordField?>
 <?import javafx.scene.control.Separator?>
 <?import javafx.scene.control.TextField?>
 <?import javafx.scene.image.ImageView?>
@@ -12,12 +13,8 @@
 <?import javafx.scene.layout.HBox?>
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
-<?import javafx.scene.control.Spinner?>
-<?import javafx.scene.control.SpinnerValueFactory?>
-<?import javafx.scene.control.PasswordField?>
 
-
-<BorderPane prefHeight="576.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ckid.EmployeesDetailController">
+<BorderPane prefHeight="576.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ckid.EmployeesDetailController" stylesheets="/styles/employee_add.css">
 
     <!-- ===== TITLE ===== -->
     <top>
@@ -84,10 +81,10 @@
 
                 <HBox spacing="10">
                     <Label prefWidth="120" text="Password" />
-                    <PasswordField fx:id="passwordField" prefWidth="260" />
-                    <Button text="👁" onAction="#togglePassword"/>
+                    <PasswordField fx:id="passwordField" prefHeight="26.0" prefWidth="214.0" />
+                    <Button onAction="#togglePassword" prefHeight="26.0" prefWidth="73.0" text="👁" />
                 </HBox>
-                <TextField fx:id="passwordTextField" prefWidth="230" visible="false"/>
+                <TextField fx:id="passwordTextField" prefWidth="230" visible="false" />
             </VBox>
 
             <Separator />
@@ -120,11 +117,7 @@
 
             <ImageView fx:id="employeeImageView" fitHeight="260" fitWidth="220" preserveRatio="true" />
 
-            <Button
-                fx:id="chooseImageButton"
-                text="Choose Image"
-                onAction="#chooseImage"
-            />
+            <Button fx:id="chooseImageButton" onAction="#chooseImage" text="Choose Image" />
 
 
 

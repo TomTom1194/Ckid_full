@@ -18,10 +18,13 @@
         <URL value="@/styles/orders.css" />
     </stylesheets>
     <top>
-        <Label prefHeight="37.0" prefWidth="92.0" text="Order List" textAlignment="CENTER" BorderPane.alignment="CENTER">
+        <Label styleClass="page-title" text="Order List" textAlignment="LEFT" BorderPane.alignment="CENTER_LEFT">
             <font>
                 <Font name="Arial Bold" size="17.0" />
             </font>
+         <BorderPane.margin>
+            <Insets bottom="12.0" />
+         </BorderPane.margin>
         </Label>
     </top>
     <center>
@@ -31,12 +34,12 @@
                 <DatePicker fx:id="dpOrderDate_from" layoutX="14.0" layoutY="1.0" />
                 <Label text="to" />
                 <DatePicker fx:id="dpOrderDate_to" layoutX="14.0" layoutY="1.0" />
-            <padding>
-               <Insets left="12.0" />
-            </padding>
-            <VBox.margin>
-               <Insets bottom="12.0" />
-            </VBox.margin>
+                <padding>
+                    <Insets left="12.0" />
+                </padding>
+                <VBox.margin>
+                    <Insets bottom="12.0" />
+                </VBox.margin>
             </HBox>
             <TableView fx:id="tbOrders" layoutY="36.0" onMouseClicked="#onSelected" prefHeight="300.0" prefWidth="815.0" BorderPane.alignment="CENTER">
                 <columns>
@@ -50,35 +53,35 @@
                     <TableColumn fx:id="col_paymentmethod" prefWidth="122.0" text="payment_method" />
                 </columns>
             </TableView>
-         <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" spacing="12.0">
-            <children>
-                   <Label fx:id="lblPage" prefHeight="40.0" prefWidth="108.0" text="Trang 1/10" />
-               <Label fx:id="lalTotal" prefHeight="28.0" prefWidth="200.0" text="Tổng: 0 đơn" />
-            </children>
-            <VBox.margin>
-               <Insets left="16.0" />
-            </VBox.margin>
-         </HBox>
+            <HBox alignment="CENTER_LEFT" prefHeight="100.0" prefWidth="200.0" spacing="12.0">
+                <children>
+                    <Label fx:id="lblPage" prefHeight="40.0" prefWidth="108.0" text="Trang 1/10" />
+                    <Label fx:id="lalTotal" prefHeight="28.0" prefWidth="200.0" text="Tổng: 0 đơn" />
+                </children>
+                <VBox.margin>
+                    <Insets left="16.0" />
+                </VBox.margin>
+            </HBox>
         </VBox> 
         
         
     </center>
     <bottom>
-    <HBox alignment="CENTER_LEFT" prefHeight="41.0" prefWidth="821.0" spacing="12.0" styleClass="header" BorderPane.alignment="CENTER">
-        <children>
-            <Label fx:id="lblorderID" prefHeight="17.0" prefWidth="119.0" text="order_id:" />
-            <Label fx:id="lblTotalamount" layoutX="34.0" layoutY="22.0" prefHeight="17.0" prefWidth="126.0" text="Total amount" />
-            <Region HBox.hgrow="ALWAYS" />
-            <Button mnemonicParsing="false" onAction="#ViewDetail" prefHeight="26.0" prefWidth="108.0" text="View Detail" />
-        </children>
-         <BorderPane.margin>
-            <Insets />
-         </BorderPane.margin>
-         <padding>
-            <Insets bottom="28.0" left="24.0" />
-         </padding>
-    </HBox>
-</bottom>
+        <HBox alignment="CENTER_LEFT" prefHeight="41.0" prefWidth="821.0" spacing="12.0" styleClass="header" BorderPane.alignment="CENTER">
+            <children>
+                <Label fx:id="lblorderID" prefHeight="17.0" prefWidth="119.0" text="order_id:" />
+                <Label fx:id="lblTotalamount" layoutX="34.0" layoutY="22.0" prefHeight="17.0"  text="Total amount" />
+                <Region HBox.hgrow="ALWAYS" />
+                <Button mnemonicParsing="false" onAction="#ViewDetail" prefHeight="26.0" prefWidth="108.0" text="View Detail" />
+            </children>
+            <BorderPane.margin>
+                <Insets />
+            </BorderPane.margin>
+            <padding>
+                <Insets bottom="28.0" left="24.0" />
+            </padding>
+        </HBox>
+    </bottom>
 
    
 </BorderPane>

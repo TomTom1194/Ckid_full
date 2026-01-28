@@ -1,14 +1,137 @@
-.btn {
-    -fx-background-color: #90CAF9;   
+
+
+.mainFxmlClass {
+    -fx-font-family: "Open Sans", "System";
+    -fx-background-color: #fbf8f5;
+    -fx-padding: 18px;
+}
+
+/* ===== General labels ===== */
+.label {
+    -fx-text-fill: #1f1f1f;
+    -fx-font-size: 12.5px;
+    -fx-font-weight: 800;
+}
+
+/* Product ID value */
+#productID {
+    -fx-text-fill: #7f5539;
+    -fx-font-size: 13px;
+    -fx-font-weight: 900;
+}
+
+/* ===== Image panel ===== */
+#productImage {
+    -fx-background-color: white;
+    -fx-background-radius: 16px;
+    -fx-border-radius: 16px;
+    -fx-border-color: #e6ded6;
+    -fx-border-width: 1px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.10), 14, 0.18, 0, 2);
+}
+
+/* ===== Inputs ===== */
+.text-field, .text-area {
+    -fx-background-color: white;
+    -fx-background-radius: 12px;
+    -fx-border-radius: 12px;
+    -fx-border-color: #111111;
+    -fx-border-width: 1px;
+    -fx-padding: 7px 10px;
+    -fx-font-size: 13px;
+}
+
+.text-area {
+    -fx-padding: 8px 10px;
+}
+.text-area .content {
+    -fx-background-color: transparent;
+}
+
+.text-field:focused, .text-area:focused {
+    -fx-border-color: #7f5539;
+    -fx-effect: dropshadow(gaussian, rgba(127,85,57,0.25), 10, 0.2, 0, 0);
+}
+
+/* ===== ComboBox ===== */
+.combo-box {
+    -fx-background-color: white;
+    -fx-background-radius: 12px;
+    -fx-border-radius: 12px;
+    -fx-border-color: #111111;
+    -fx-border-width: 1px;
+    -fx-padding: 2px 8px;
+    -fx-font-size: 13px;
+}
+.combo-box:focused {
+    -fx-border-color: #7f5539;
+    -fx-effect: dropshadow(gaussian, rgba(127,85,57,0.25), 10, 0.2, 0, 0);
+}
+
+/* ===== Buttons ===== */
+.button, .btn {
+    -fx-font-family: "Open Sans", "System";
+    -fx-font-size: 13px;
+    -fx-font-weight: 900;
+    -fx-padding: 8px 12px;
+    -fx-background-radius: 12px;
+    -fx-border-radius: 12px;
+    -fx-cursor: hand;
+}
+
+/* Upload button = outline */
+#btnUploadImage {
+    -fx-background-color: white;
+    -fx-text-fill: #1f1f1f;
+    -fx-border-color: #111111;
+    -fx-border-width: 1px;
+}
+#btnUploadImage:hover {
+    -fx-border-color: #7f5539;
+    -fx-text-fill: #7f5539;
+}
+
+/* Save = primary */
+#btnSave {
+    -fx-background-color: #7f5539;
     -fx-text-fill: white;
-    -fx-font-weight: bold;
-    -fx-background-radius: 10;
+    -fx-border-color: #7f5539;
+    -fx-border-width: 1px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.10), 14, 0.2, 0, 2);
+}
+#btnSave:hover {
+    -fx-background-color: #6e4b33;
+    -fx-border-color: #6e4b33;
+}
+#btnSave:pressed {
+    -fx-background-color: #5f402c;
+    -fx-border-color: #5f402c;
 }
 
-.btn:hover {
-    -fx-background-color: #64B5F6;
+/* Cancel = outline */
+#btnCancel {
+    -fx-background-color: white;
+    -fx-text-fill: #1f1f1f;
+    -fx-border-color: #111111;
+    -fx-border-width: 1px;
+}
+#btnCancel:hover {
+    -fx-border-color: #7f5539;
+    -fx-text-fill: #7f5539;
 }
 
-.btn:pressed {
-    -fx-background-color: #42A5F5;
+/* ===== Price labels M/L ===== */
+.vbox .label {
+    -fx-font-weight: 900;
+}
+
+/* Optional: make the right form feel like a card */
+.form-card {
+    -fx-background-color: white;
+    -fx-background-radius: 18px;
+    -fx-border-radius: 18px;
+    -fx-border-color: #e6ded6;
+    -fx-border-width: 1px;
+    -fx-padding: 16px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.07), 14, 0.15, 0, 2);
 }

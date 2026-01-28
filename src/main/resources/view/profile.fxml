@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="UTF-8"?>
+
+<?import javafx.geometry.Insets?>
+<?import javafx.geometry.Pos?>
+<?import javafx.scene.control.Button?>
+<?import javafx.scene.control.Label?>
+<?import javafx.scene.image.ImageView?>
+<?import javafx.scene.layout.BorderPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.VBox?>
+<?import javafx.scene.text.Font?>
+
+<BorderPane fx:id="root"
+            prefHeight="576.0" prefWidth="600.0"
+            xmlns="http://javafx.com/javafx/25"
+            xmlns:fx="http://javafx.com/fxml/1"
+            fx:controller="com.ckid.ProfileController"
+            stylesheets="/styles/Profile.css">
+
+    <!-- ===== TOP ===== -->
+    <top>
+        <Label text="Profile"
+               prefHeight="56"
+               BorderPane.alignment="CENTER"
+               styleClass="page-title">
+            <font>
+                <Font size="32"/>
+            </font>
+        </Label>
+    </top>
+
+    <!-- ===== CENTER ===== -->
+    <center>
+        <HBox fx:id="profileContainer"
+              spacing="25"
+              alignment="CENTER"
+              styleClass="profile-container"
+              BorderPane.alignment="CENTER">
+
+            <padding>
+                <Insets top="20" right="20" bottom="20" left="20"/>
+            </padding>
+
+            <!-- ===== AVATAR ===== -->
+            <VBox alignment="CENTER"
+                  spacing="10"
+                  styleClass="avatar-box">
+
+                <ImageView fx:id="imgAvatar"
+                           fitHeight="238"
+                           fitWidth="220"
+                           preserveRatio="true"
+                           onMouseClicked="#handleChangeAvatar"
+                           styleClass="avatar"/>
+
+                <Label text="Click image to change"
+                       styleClass="hint"/>
+            </VBox>
+
+            <!-- ===== INFO ===== -->
+            <VBox spacing="12"
+                  styleClass="info-box">
+
+                <HBox spacing="10" alignment="CENTER_LEFT" styleClass="field-row">
+                    <Label text="ID" prefWidth="120" styleClass="field-key"/>
+                    <Label fx:id="lblId" prefWidth="260" styleClass="field-value"/>
+                </HBox>
+
+                <HBox spacing="10" alignment="CENTER_LEFT" styleClass="field-row">
+                    <Label text="Name" prefWidth="120" styleClass="field-key"/>
+                    <Label fx:id="lblName" prefWidth="260" styleClass="field-value"/>
+                </HBox>
+
+                <HBox spacing="10" alignment="CENTER_LEFT" styleClass="field-row">
+                    <Label text="Role" prefWidth="120" styleClass="field-key"/>
+                    <Label fx:id="lblRole" prefWidth="260" styleClass="field-value"/>
+                </HBox>
+
+                <HBox spacing="10" alignment="CENTER_LEFT" styleClass="field-row">
+                    <Label text="Phone" prefWidth="120" styleClass="field-key"/>
+                    <Label fx:id="lblPhone" prefWidth="260" styleClass="field-value"/>
+                </HBox>
+
+                <HBox spacing="10" alignment="CENTER_LEFT" styleClass="field-row">
+                    <Label text="Email" prefWidth="120" styleClass="field-key"/>
+                    <Label fx:id="lblEmail" prefWidth="260" styleClass="field-value"/>
+                </HBox>
+
+                <HBox spacing="10" alignment="CENTER_LEFT" styleClass="field-row">
+                    <Label text="Hire Date" prefWidth="120" styleClass="field-key"/>
+                    <Label fx:id="lblHireDate" prefWidth="260" styleClass="field-value"/>
+                </HBox>
+
+                <HBox spacing="10" alignment="CENTER_LEFT" styleClass="field-row">
+                    <Label text="Salary" prefWidth="120" styleClass="field-key"/>
+                    <Label fx:id="lblSalary" prefWidth="260" styleClass="field-value"/>
+                </HBox>
+
+                <HBox spacing="10" alignment="CENTER_LEFT" styleClass="field-row">
+                    <Label text="Status" prefWidth="120" styleClass="field-key"/>
+                    <Label fx:id="lblStatus" prefWidth="260" styleClass="field-value"/>
+                </HBox>
+
+                <HBox spacing="10" alignment="CENTER_LEFT" styleClass="field-row">
+                    <Label text="User" prefWidth="120" styleClass="field-key"/>
+                    <Label fx:id="lblUser" prefWidth="260" styleClass="field-value"/>
+                </HBox>
+
+                <HBox spacing="10" alignment="CENTER_LEFT" styleClass="field-row">
+                    <Label text="Password" prefWidth="120" styleClass="field-key"/>
+                    <Label fx:id="lblPassword" prefWidth="260" styleClass="field-value"/>
+                </HBox>
+
+            </VBox>
+        </HBox>
+    </center>
+
+    <!-- ===== BOTTOM ===== -->
+    <bottom>
+        <HBox alignment="CENTER_RIGHT"
+              spacing="15"
+              styleClass="bottom-bar">
+
+            <padding>
+                <Insets right="20" bottom="15"/>
+            </padding>
+
+            <Button text="CHANGE PASSWORD"
+                    prefWidth="190"
+                    styleClass="primary-btn"
+                    onAction="#handleOpenChangePassword"/>
+        </HBox>
+    </bottom>
+
+</BorderPane>

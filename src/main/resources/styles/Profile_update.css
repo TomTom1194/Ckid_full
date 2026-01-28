@@ -1,0 +1,74 @@
+/* ================= ROOT ================= */
+.root {
+    -fx-background-color: #fffaf6;
+    -fx-font-family: "Segoe UI";
+}
+
+/* ================= TITLE ================= */
+.label {
+    -fx-text-fill: #4b2e1e;
+    -fx-font-size: 13px;
+}
+
+.label:contains("CHANGE PASSWORD") {
+    -fx-font-size: 18px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #7f5539;
+}
+
+/* ================= GRID ================= */
+.grid-pane {
+    -fx-background-color: transparent;
+}
+
+/* ================= PASSWORD FIELD ================= */
+.password-field {
+    -fx-background-color: white;
+    -fx-border-color: #7f5539;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+    -fx-padding: 6 10;
+}
+
+.password-field:focused {
+    -fx-border-color: #9c6b4f;
+}
+
+/* ================= BUTTON ================= */
+.button {
+    -fx-background-color: #7f5539;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 16;
+    -fx-padding: 6 18;
+    -fx-cursor: hand;
+}
+
+/* Hover */
+.button:hover {
+    -fx-background-color: #9c6b4f;
+}
+
+/* Pressed */
+.button:pressed {
+    -fx-background-color: #6b432d;
+}
+
+/* ================= CLOSE BUTTON (trắng viền nâu) ================= */
+.button:last-child {
+    -fx-background-color: white;
+    -fx-text-fill: #7f5539;
+    -fx-border-color: #7f5539;
+    -fx-border-radius: 16;
+    -fx-background-radius: 16;
+}
+
+.button:last-child:hover {
+    -fx-background-color: #f3ebe6;
+}
+
+/* ================= ERROR LABEL ================= */
+#errorLabel {
+    -fx-text-fill: #c0392b;
+    -fx-font-size: 12px;
+}

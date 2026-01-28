@@ -1,26 +1,154 @@
+/* =========================
+   Product Card (product_card.css)
+   Key color: #7f5539
+   Font: Open Sans
+   ========================= */
 
 .product-card {
+    -fx-font-family: "Open Sans", "System";
     -fx-background-color: white;
-    -fx-background-radius: 12;
-    -fx-border-radius: 12;
-    -fx-background-insets: 0;
-    -fx-border-color: #e5e7eb;
-    -fx-border-width: 1;
-    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.12), 8, 0.2, 0, 2);
+    -fx-background-radius: 16px;
+    -fx-border-radius: 16px;
+    -fx-border-color: #e6ded6;
+    -fx-border-width: 1px;
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.10), 18, 0.2, 0, 3);
 }
 
+.product-card:hover {
+    -fx-border-color: rgba(127,85,57,0.55);
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.14), 22, 0.25, 0, 4);
+}
 
+/* ===== option button "..." ===== */
+#btnOption {
+    -fx-font-family: "Open Sans", "System";
+    -fx-font-size: 14px;
+    -fx-font-weight: 900;
+
+    -fx-background-color: transparent;
+    -fx-text-fill: #2b2b2b;
+
+    -fx-border-color: transparent;
+    -fx-padding: 2px 8px 2px 8px;
+    -fx-cursor: hand;
+    -fx-background-radius: 10px;
+    -fx-border-radius: 10px;
+}
+
+#btnOption:hover {
+    -fx-background-color: rgba(0,0,0,0.06);
+}
+
+/* ===== image ===== */
+#imgProduct {
+    -fx-background-radius: 12px;
+    -fx-border-radius: 12px;
+}
+
+/* ===== name/price ===== */
+.product-name {
+    -fx-font-size: 14.5px;
+    -fx-font-weight: 900;
+    -fx-text-fill: #1f1f1f;
+}
+
+.product-price {
+    -fx-font-size: 13.5px;
+    -fx-font-weight: 900;
+    -fx-text-fill: #7f5539;
+}
+
+/* labels "Size:", "Qty:" */
+.label {
+    -fx-font-size: 12.5px;
+    -fx-font-weight: 800;
+    -fx-text-fill: #2b2b2b;
+}
+
+/* ===== ComboBox size ===== */
+.combo-box {
+    -fx-background-color: white;
+    -fx-background-radius: 12px;
+    -fx-border-radius: 12px;
+    -fx-border-color: #111111;
+    -fx-border-width: 1px;
+    -fx-padding: 2px 8px 2px 8px;
+    -fx-font-size: 12.5px;
+}
+
+.combo-box:focused {
+    -fx-border-color: #7f5539;
+    -fx-effect: dropshadow(gaussian, rgba(127,85,57,0.25), 10, 0.2, 0, 0);
+}
+
+.combo-box .list-cell {
+    -fx-padding: 6px 10px 6px 10px;
+}
+
+/* ===== Qty controls ===== */
+#lblQty {
+    -fx-background-color: #f7f3ee;
+    -fx-background-radius: 10px;
+    -fx-border-radius: 10px;
+    -fx-border-color: #e6ded6;
+    -fx-border-width: 1px;
+    -fx-padding: 6px 10px 6px 10px;
+
+    -fx-font-size: 12.5px;
+    -fx-font-weight: 900;
+    -fx-text-fill: #2b2b2b;
+}
+
+.button {
+    -fx-font-family: "Open Sans", "System";
+}
+
+/* style riêng cho nút +/- (dựa theo text) */
+.button:armed { /* nhẹ nhàng khi nhấn */
+    -fx-opacity: 0.95;
+}
+
+/* Nút "-" và "+" */
+.button {
+    -fx-background-color: white;
+    -fx-text-fill: #2b2b2b;
+    -fx-border-color: #111111;
+    -fx-border-width: 1px;
+    -fx-background-radius: 12px;
+    -fx-border-radius: 12px;
+    -fx-padding: 6px 10px 6px 10px;
+    -fx-cursor: hand;
+    -fx-font-size: 13px;
+    -fx-font-weight: 900;
+}
+
+.button:hover {
+    -fx-border-color: #7f5539;
+}
+
+/* ===== Add button ===== */
 #btnAdd {
-    -fx-background-color: #90CAF9;   
+    -fx-background-color: #7f5539;
     -fx-text-fill: white;
-    -fx-font-weight: bold;
-    -fx-background-radius: 10;
+    -fx-border-color: #7f5539;
+    -fx-border-width: 1px;
+
+    -fx-background-radius: 12px;
+    -fx-border-radius: 12px;
+
+    -fx-padding: 10px 12px 10px 12px;
+    -fx-font-size: 13px;
+    -fx-font-weight: 900;
+
+    -fx-effect: dropshadow(gaussian, rgba(0,0,0,0.10), 14, 0.2, 0, 2);
 }
 
 #btnAdd:hover {
-    -fx-background-color: #64B5F6;
+    -fx-background-color: #6e4b33;
+    -fx-border-color: #6e4b33;
 }
 
 #btnAdd:pressed {
-    -fx-background-color: #42A5F5;
+    -fx-background-color: #5f402c;
+    -fx-border-color: #5f402c;
 }

@@ -1,48 +1,115 @@
-/*
- * Empty Stylesheet file.
- */
-
-.mainFxmlClass {
-
+/* =========================
+   GLOBAL
+========================= */
+.root {
+    -fx-font-family: "Open Sans";
+    -fx-font-size: 15px;
+    -fx-background-color: #f6f0e7; 
 }
 
+/* =========================
+   HEADER
+========================= */
 .header {
+    -fx-padding: 4 12;
     -fx-background-color: white;
-    -fx-padding: 0 20;
-    -fx-border-color: #e5e7eb;
+    -fx-border-color: rgba(0,0,0,0.12);
     -fx-border-width: 0 0 1 0;
-    -fx-width: 100%;
 }
 
+.logo {
+    -fx-fit-width: 120px;
+    -fx-fit-height: 120px;
+    -fx-preserve-ratio: true;
+    -fx-smooth: true;
+}
+
+
+/* username */
+#username {
+    -fx-font-size: 16px;
+    -fx-font-weight: 700;
+    -fx-text-fill: #2b2b2b;
+}
+
+/* logout button */
+#btnLogout {
+    -fx-background-color: transparent;
+    -fx-text-fill: #7f5539;
+    -fx-font-weight: 700;
+    -fx-padding: 8 14;
+    -fx-background-radius: 10;
+    -fx-border-radius: 10;
+    -fx-border-color: rgba(127,85,57,0.55);
+    -fx-border-width: 1;
+    -fx-cursor: hand;
+}
+#btnLogout:hover {
+    -fx-background-color: rgba(127,85,57,0.08);
+}
+#btnLogout:pressed {
+    -fx-background-color: rgba(127,85,57,0.16);
+}
+
+/* =========================
+   SIDEBAR
+========================= */
+.sidebar {
+    -fx-padding: 14 12;
+    -fx-spacing: 10;
+    -fx-background-color: white;
+    -fx-border-color: rgba(0,0,0,0.12);
+    -fx-border-width: 0 1 0 0;
+}
+
+/* button sidebar (default) */
 .btnsidebar {
     -fx-background-color: white;
-    -fx-pref-width: 114;
-    -fx-pref-height: 26;
-    
+    -fx-text-fill: #1f1f1f;
+    -fx-font-size: 16px;
+    -fx-font-weight: 700;
+    -fx-pref-width: 140px;
+
+    -fx-padding: 12 14;
+    -fx-alignment: CENTER_LEFT;
+
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-border-color: #111;        /* viền đen */
+    -fx-border-width: 1;
+
+    -fx-cursor: hand;
 }
 
-.sidebar {
-    -fx-spacing: 8;
-    -fx-padding: 8 8;
+/* hover */
+.btnsidebar:hover {
+    -fx-background-color: rgba(127,85,57,0.08);
 }
 
+/* pressed */
+.btnsidebar:pressed {
+    -fx-background-color: rgba(127,85,57,0.16);
+}
+
+/* =========================
+   ACTIVE STATE
+   -> bạn set class "active" cho button đang chọn
+========================= */
 .btnsidebar.active {
-    -fx-background-color: #e8f0ff;
-    -fx-text-fill: #1a4fff;
-    -fx-font-weight: bold;
+    -fx-background-color: #7f5539;
+    -fx-text-fill: white;
+    -fx-border-color: #7f5539;
 }
 
-
-#username {
-    -fx-text-fill: black;
-    -fx-font-weight: bold;
-    -fx-font-size: 14px;
+/* focus ring nhẹ */
+.btnsidebar:focused {
+    -fx-effect: dropshadow(gaussian, rgba(127,85,57,0.35), 12, 0.2, 0, 0);
 }
 
-.avatar {
-    -fx-background-color: #1e88e5; /* xanh dương */
-    -fx-background-radius: 50%;
-    -fx-padding: 4;
+/* =========================
+   CONTENT
+========================= */
+#contentPane {
+    -fx-padding: 18;
+    -fx-background-color: #f6f0e7;
 }
-
-

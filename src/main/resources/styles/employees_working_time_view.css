@@ -1,0 +1,65 @@
+/* ================= ROOT ================= */
+.root {
+    -fx-background-color: #fffaf6;
+    -fx-font-family: "Segoe UI", "Roboto", Arial;
+}
+
+/* ================= TITLE ================= */
+#titleLabel {
+    -fx-text-fill: #7f5539;
+    -fx-font-weight: bold;
+}
+
+/* ================= LABEL (LEFT) ================= */
+.label {
+    -fx-text-fill: #4b2e1e;
+    -fx-font-size: 13px;
+}
+
+/* ================= VALUE LABEL (RIGHT) ================= */
+#idField,
+#employeeIdField,
+#nameField,
+#dateField,
+#checkInTimeField,
+#checkOutTimeField,
+#totalHoursField {
+    -fx-text-fill: #2f1b12;
+    -fx-font-weight: bold;
+}
+
+/* ================= ROW STYLE ================= */
+.hbox {
+    -fx-padding: 6 0;
+}
+
+/* ================= BUTTON ================= */
+.button {
+    -fx-background-color: #7f5539;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 18;
+    -fx-padding: 6 20;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: #9c6b4f;
+}
+
+.button:pressed {
+    -fx-background-color: #6b432d;
+}
+
+/* ================= CLOSE BUTTON ================= */
+#closeButton {
+    -fx-background-color: white;
+    -fx-text-fill: #7f5539;
+    -fx-border-color: #7f5539;
+    -fx-border-radius: 18;
+    -fx-background-radius: 18;
+}
+
+#closeButton:hover {
+    -fx-background-color: #f3ebe6;
+}

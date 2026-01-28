@@ -1,0 +1,77 @@
+/* ===== ROOT ===== */
+.root {
+    -fx-font-family: "Segoe UI";
+    -fx-background-color: #f6f1ec;
+}
+
+/* ===== TITLE ===== */
+.label {
+    -fx-text-fill: #4e342e;
+    -fx-font-size: 14px;
+}
+
+.label:first-child {
+    -fx-font-size: 16px;
+    -fx-font-weight: bold;
+}
+
+/* ===== GRID ===== */
+.grid-pane {
+    -fx-padding: 10 0 10 0;
+}
+
+/* ===== TEXT FIELD ===== */
+.text-field {
+    -fx-background-color: white;
+    -fx-border-color: #8d6e63;
+    -fx-border-radius: 6;
+    -fx-background-radius: 6;
+    -fx-padding: 6 10;
+}
+
+.text-field:focused {
+    -fx-border-color: #5d4037;
+}
+
+/* ===== READONLY FIELD (nếu set editable=false sau này) ===== */
+.text-field:disabled,
+.text-field:readonly {
+    -fx-background-color: #eee6df;
+    -fx-border-color: #bca79d;
+    -fx-text-fill: #6d4c41;
+}
+
+/* ===== BUTTON ===== */
+.button {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+    -fx-padding: 8 18;
+}
+
+/* ===== CONFIRM (EXPORT – cảnh báo nhẹ) ===== */
+#btnConfirm {
+    -fx-background-color: #8d6e63;
+}
+
+#btnConfirm:hover {
+    -fx-background-color: #795548;
+}
+
+#btnConfirm:pressed {
+    -fx-background-color: #6d4c41;
+}
+
+/* ===== CANCEL ===== */
+#btnCancel {
+    -fx-background-color: #b0a39a;
+}
+
+#btnCancel:hover {
+    -fx-background-color: #9e9086;
+}
+
+/* ===== FOOTER ===== */
+.hbox {
+    -fx-padding: 10 0 0 0;
+}

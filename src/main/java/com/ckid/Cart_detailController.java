@@ -2,6 +2,7 @@ package com.ckid;
 
 import dao.CustomersDAO;
 import dao.OrderDAO;
+import dao.VoucherDAO;
 import java.math.BigDecimal;
 import java.net.URL;
 import java.text.NumberFormat;
@@ -21,15 +22,16 @@ import javafx.scene.control.cell.TextFieldTableCell;
 import javafx.scene.input.MouseEvent;
 import javafx.stage.Stage;
 import javafx.util.converter.IntegerStringConverter;
+import model.Employees;
 import model.Order;
 import model.Product;
+import model.Voucher;
 
 public class Cart_detailController implements Initializable {
 
     @FXML
     private TextField tfCusPhone;
-    @FXML
-    private ComboBox<String> cbVoucher;
+//    private ComboBox<String> cbVoucher;
     @FXML
     private ComboBox<String> cbPayment;
 
@@ -70,6 +72,12 @@ public class Cart_detailController implements Initializable {
 
     @FXML
     private TableColumn<CartItemRow, Void> colAction;
+    @FXML
+    private TextField tfVoucher;
+    @FXML
+    private Button btnVoucher;
+
+    private Voucher appliedVoucher = null;
 
     @Override
     public void initialize(URL url, ResourceBundle rb) {
@@ -85,6 +93,7 @@ public class Cart_detailController implements Initializable {
         colQuantity.setOnEditCommit(event -> {
             CartItemRow row = event.getRowValue();
             Integer newQty = event.getNewValue();
+            tfVoucher.setOnAction(e -> onVoucherSearch(null));
 
             if (newQty == null || newQty <= 0) {
                 new Alert(Alert.AlertType.WARNING, "Quantity must be >= 1").show();
@@ -123,12 +132,12 @@ public class Cart_detailController implements Initializable {
             }
         });
 
-        cbVoucher.setItems(FXCollections.observableArrayList("NONE", "SALE10 (10%)", "SALE20 (20%)"));
-        cbVoucher.getSelectionModel().selectFirst();
+//        cbVoucher.setItems(FXCollections.observableArrayList("NONE", "SALE10 (10%)", "SALE20 (20%)"));
+//        cbVoucher.getSelectionModel().selectFirst();
         cbPayment.setItems(FXCollections.observableArrayList("CASH", "BANKING", "MOMO"));
         cbPayment.getSelectionModel().selectFirst();
 
-        cbVoucher.valueProperty().addListener((obs, o, n) -> recalcTotals());
+//        cbVoucher.valueProperty().addListener((obs, o, n) -> recalcTotals());
         tfCusPhone.setOnAction(e -> onPhoneEnter());
     }
 
@@ -179,17 +188,35 @@ public class Cart_detailController implements Initializable {
         }
 
         // discount based on voucher
-        BigDecimal rate = BigDecimal.ZERO;
-        String voucher = cbVoucher.getValue();
-        if (voucher != null) {
-            if (voucher.contains("10%")) {
-                rate = new BigDecimal("0.10");
-            } else if (voucher.contains("20%")) {
-                rate = new BigDecimal("0.20");
+        discountValue = BigDecimal.ZERO;
+
+        if (appliedVoucher != null) {
+            // check min order
+            BigDecimal min = appliedVoucher.getMinOrderValue();
+            if (min != null && subTotal.compareTo(min) < 0) {
+                // nếu không đủ min thì không áp dụng
+                discountValue = BigDecimal.ZERO;
+            } else {
+                String type = appliedVoucher.getDiscountType() == null ? "" : appliedVoucher.getDiscountType().trim();
+                BigDecimal value = appliedVoucher.getDiscountValue();
+
+                if (value != null) {
+                    if (type.equalsIgnoreCase("PERCENT")) {
+                        // ví dụ: 10% => discount_value = 10
+                        discountValue = subTotal.multiply(value).divide(new BigDecimal("100"));
+                    } else if (type.equalsIgnoreCase("FIXED")) {
+                        // giảm thẳng tiền
+                        discountValue = value;
+                    }
+                }
             }
         }
 
-        discountValue = subTotal.multiply(rate);
+// không cho discount > subtotal
+        if (discountValue.compareTo(subTotal) > 0) {
+            discountValue = subTotal;
+        }
+
         total = subTotal.subtract(discountValue);
 
         lblQty.setText(String.valueOf(totalQty));
@@ -245,16 +272,25 @@ public class Cart_detailController implements Initializable {
                 }
             }
 
+            Employees emp = SessionController.get();
+
+            if (emp == null) {
+                new Alert(Alert.AlertType.ERROR, "Session expired. Please login again.").show();
+                return;
+            }
+
+            String employeeId = emp.getEmployeeId();
+
             OrderDAO orderDAO = new OrderDAO();
 
             Order order = new Order(
                     0,
                     customerId,
-                    null,
+                    employeeId,
                     LocalDateTime.now(),
                     total.floatValue(),
                     payment,
-                    cbVoucher.getValue(),
+                    (appliedVoucher == null ? null : appliedVoucher.getCode()),
                     discountValue.floatValue()
             );
 
@@ -293,6 +329,55 @@ public class Cart_detailController implements Initializable {
                 + selected.productIdProperty().get()
                 + " | size=" + selected.sizeProperty().get()
                 + " | qty=" + selected.getQuantity());
+    }
+
+    @FXML
+    private void onVoucherSearch(ActionEvent event) {
+        String code = tfVoucher.getText() == null ? "" : tfVoucher.getText().trim();
+
+        if (code.isBlank()) {
+            appliedVoucher = null;
+            recalcTotals();
+            new Alert(Alert.AlertType.INFORMATION, "Voucher cleared.").show();
+            return;
+        }
+
+        try {
+            VoucherDAO dao = new VoucherDAO();
+
+            
+            Voucher v = dao.searchVoucherByCode(code);
+
+            if (v == null) {
+                appliedVoucher = null;
+                recalcTotals();
+                new Alert(Alert.AlertType.WARNING, "Invalid / expired voucher code!").show();
+                return;
+            }
+
+            // check min order
+            BigDecimal min = v.getMinOrderValue();
+            if (min != null && subTotal.compareTo(min) < 0) {
+                appliedVoucher = null;
+                recalcTotals();
+                new Alert(Alert.AlertType.WARNING,
+                        "This voucher requires minimum order: " + nf.format(min) + " đ").show();
+                return;
+            }
+
+            // apply voucher
+            appliedVoucher = v;
+            recalcTotals();
+
+            new Alert(Alert.AlertType.INFORMATION,
+                    "Voucher applied: " + v.getCode()).show();
+
+        } catch (Exception ex) {
+            ex.printStackTrace();
+            appliedVoucher = null;
+            recalcTotals();
+            new Alert(Alert.AlertType.ERROR, "Error: " + ex.getMessage()).show();
+        }
     }
 
     // ========= Inner class for TableView rows =========

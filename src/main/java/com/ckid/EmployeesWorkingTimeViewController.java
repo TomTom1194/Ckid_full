@@ -6,48 +6,53 @@ import javafx.scene.Node;
 import javafx.scene.control.Label;
 import javafx.stage.Stage;
 import model.Employees_Working_Time;
+import java.time.format.DateTimeFormatter;
 
 public class EmployeesWorkingTimeViewController {
 
     // ===== FIELDS (TRÙNG fx:id TRONG FXML) =====
-    @FXML private Label idField;
-    @FXML private Label employeeIdField;
-    @FXML private Label nameField;
-    @FXML private Label dateField;
-    @FXML private Label checkInTimeField;
-    @FXML private Label checkOutTimeField;
-    @FXML private Label totalHoursField;
+    @FXML
+    private Label idField;
+    @FXML
+    private Label employeeIdField;
+    @FXML
+    private Label nameField;
+    @FXML
+    private Label dateField;
+    @FXML
+    private Label checkInTimeField;
+    @FXML
+    private Label checkOutTimeField;
+    @FXML
+    private Label totalHoursField;
 
     /**
      * Nhận dữ liệu từ bảng Employees_Working_Time
      */
     public void setData(Employees_Working_Time wt) {
-        if (wt == null) return;
+        if (wt == null) {
+            return;
+        }
+
+        DateTimeFormatter dtf
+                = DateTimeFormatter.ofPattern("HH:mm:ss");
 
         idField.setText(String.valueOf(wt.getId()));
         employeeIdField.setText(wt.getEmployeeId());
-
-        // 🔥 SỬA Ở ĐÂY
-        nameField.setText(wt.getFullName()); // kế thừa từ Employees
+        nameField.setText(wt.getFullName());
 
         dateField.setText(
-                wt.getWorkDate() != null
-                        ? wt.getWorkDate().toString()
-                        : ""
+                wt.getWorkDateTime() != null
+                ? wt.getWorkDateTime().format(dtf)
+                : ""
         );
 
         checkInTimeField.setText(
-                wt.getCheckIn() != null
-                        ? wt.getCheckIn().toString()
-                        : ""
+                wt.getCheckIn() != null ? wt.getCheckIn().toString() : ""
         );
-
         checkOutTimeField.setText(
-                wt.getCheckOut() != null
-                        ? wt.getCheckOut().toString()
-                        : ""
+                wt.getCheckOut() != null ? wt.getCheckOut().toString() : ""
         );
-
         totalHoursField.setText(String.valueOf(wt.getTotalHours()));
     }
 

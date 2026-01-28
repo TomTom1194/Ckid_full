@@ -6,7 +6,8 @@
 
 <BorderPane xmlns="http://javafx.com/javafx/25"
             xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.ckid.EditCustomerController">
+            fx:controller="com.ckid.EditCustomerController"
+            stylesheets="@/styles/edit_customer.css">
 
     <top>
         <Label text="Edit Customer"
@@ -38,7 +39,10 @@
 
             <Label text="Points:" GridPane.rowIndex="4" GridPane.columnIndex="0"/>
             <TextField fx:id="txtPoints"
-                       GridPane.rowIndex="4" GridPane.columnIndex="1"/>
+                       editable="false"
+                       GridPane.rowIndex="4"
+                       GridPane.columnIndex="1"/>
+
 
         </GridPane>
     </center>

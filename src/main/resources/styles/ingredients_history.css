@@ -1,0 +1,178 @@
+/* ================= ROOT ================= */
+.root {
+    -fx-font-family: "Segoe UI";
+    -fx-background-color: #f6f1ec;
+}
+
+/* ================= TITLE ================= */
+.label {
+    -fx-text-fill: #4e342e;
+    -fx-font-weight: bold;
+}
+
+.label:first-child {
+    -fx-font-size: 24px;
+}
+
+/* ================= DATE PICKER ================= */
+.date-picker {
+    -fx-background-color: white;
+    -fx-border-color: #8d6e63;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+}
+
+.date-picker:focused {
+    -fx-border-color: #5d4037;
+}
+
+/* Popup calendar */
+.date-picker-popup {
+    -fx-background-color: #fffaf6;
+    -fx-border-color: #8d6e63;
+}
+
+/* ================= COMBOBOX ================= */
+.combo-box {
+    -fx-background-color: white;
+    -fx-border-color: #8d6e63;
+    -fx-border-radius: 8;
+    -fx-background-radius: 8;
+}
+
+/* text */
+.combo-box .list-cell {
+    -fx-text-fill: #4e342e;
+    -fx-font-weight: bold;
+}
+
+/* arrow */
+.combo-box .arrow-button {
+    -fx-background-color: #8d6e63;
+}
+
+.combo-box .arrow {
+    -fx-background-color: white;
+}
+
+/* dropdown */
+.combo-box-popup .list-view {
+    -fx-background-color: #fffaf6;
+    -fx-border-color: #8d6e63;
+}
+
+.combo-box-popup .list-cell:hover {
+    -fx-background-color: #e7d7cc;
+}
+
+.combo-box-popup .list-cell:selected {
+    -fx-background-color: #8d6e63;
+    -fx-text-fill: white;
+}
+
+/* ================= BUTTON ================= */
+.button {
+    -fx-background-color: #8d6e63;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 10;
+    -fx-padding: 8 18;
+}
+
+.button:hover {
+    -fx-background-color: #795548;
+}
+
+.button:pressed {
+    -fx-background-color: #6d4c41;
+}
+
+/* ================= TABLE VIEW ================= */
+.table-view {
+    -fx-background-color: #f6f1ec;
+    -fx-border-color: #8d6e63;
+    -fx-border-radius: 10;
+}
+
+/* Header */
+.table-view .column-header-background {
+    -fx-background-color: #8d6e63;
+}
+
+.table-view .column-header {
+    -fx-background-color: transparent;
+}
+
+.table-view .column-header .label {
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+}
+
+/* Rows */
+.table-row-cell {
+    -fx-background-color: #fffaf6;
+}
+
+.table-row-cell:odd {
+    -fx-background-color: #f1e8e2;
+}
+
+.table-row-cell:selected {
+    -fx-background-color: #8d6e63;
+}
+
+.table-row-cell:selected .text {
+    -fx-fill: white;
+}
+
+/* Cell text */
+.table-cell {
+    -fx-text-fill: #4e342e;
+}
+
+/* ================= SCROLL BAR (GIỮ NÂU KHI KÉO) ================= */
+.table-view .scroll-bar:vertical,
+.table-view .scroll-bar:horizontal {
+    -fx-background-color: transparent;
+}
+
+.table-view .scroll-bar .thumb {
+    -fx-background-color: #8d6e63;
+    -fx-background-radius: 10;
+}
+
+.table-view .scroll-bar .thumb:hover {
+    -fx-background-color: #795548;
+}
+
+/* ================= FILTER BAR ================= */
+.hbox {
+    -fx-padding: 6 0 6 0;
+}
+/* ================= ROW COLOR BY TYPE ================= */
+
+/* IMPORT = ĐỎ */
+.table-row-cell.import-row {
+    -fx-background-color: #fdecea;
+}
+
+.table-row-cell.import-row:selected {
+    -fx-background-color: #e53935;
+}
+
+.table-row-cell.import-row:selected .text {
+    -fx-fill: white;
+}
+
+/* EXPORT = XANH */
+.table-row-cell.export-row {
+    -fx-background-color: #e8f5e9;
+}
+
+.table-row-cell.export-row:selected {
+    -fx-background-color: #43a047;
+}
+
+.table-row-cell.export-row:selected .text {
+    -fx-fill: white;
+}

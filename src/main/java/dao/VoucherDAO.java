@@ -7,17 +7,18 @@ package dao;
 import com.ckid.ConnectDB;
 import model.Voucher;
 import java.sql.*;
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 
 public class VoucherDAO {
-    
+
     private Connection getConnection() {
         return new ConnectDB().getConnect();
     }
 
     // ===== GET ALL =====
-    public  List<Voucher> getAll() {
+    public List<Voucher> getAll() {
         List<Voucher> list = new ArrayList<>();
         String sql = "SELECT * FROM voucher";
 
@@ -44,7 +45,7 @@ public class VoucherDAO {
     }
 
     // ===== CHECK CODE (ADD) =====
-    public  boolean existsByCode(String code) {
+    public boolean existsByCode(String code) {
         String sql = "SELECT 1 FROM voucher WHERE code = ?";
 
         try (Connection con = getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {
@@ -59,7 +60,7 @@ public class VoucherDAO {
     }
 
     // ===== CHECK CODE (EDIT) =====
-    public  boolean existsByCodeExceptId(String code, int voucherId) {
+    public boolean existsByCodeExceptId(String code, int voucherId) {
         String sql = "SELECT 1 FROM voucher WHERE code = ? AND voucher_id <> ?";
 
         try (Connection con = getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {
@@ -75,7 +76,7 @@ public class VoucherDAO {
     }
 
     // ===== INSERT =====
-    public  boolean insert(Voucher v) {
+    public boolean insert(Voucher v) {
         String sql = "INSERT INTO voucher "
                 + "(code, description, discount_type, discount_value, min_order_value, start_date, end_date) "
                 + "VALUES (?, ?, ?, ?, ?, ?, ?)";
@@ -101,7 +102,7 @@ public class VoucherDAO {
     }
 
     // ===== UPDATE =====
-    public  boolean update(Voucher v) {
+    public boolean update(Voucher v) {
         String sql = "UPDATE voucher SET "
                 + "code = ?, "
                 + "description = ?, "
@@ -132,7 +133,7 @@ public class VoucherDAO {
     }
 
     // ===== DELETE =====
-    public  boolean delete(int voucherId) {
+    public boolean delete(int voucherId) {
         String sql = "DELETE FROM voucher WHERE voucher_id = ?";
 
         try (Connection con = getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {
@@ -147,6 +148,55 @@ public class VoucherDAO {
     }
 
     public Voucher findById(int id) {
-        throw new UnsupportedOperationException("Not supported yet."); 
+        throw new UnsupportedOperationException("Not supported yet.");
+    }
+
+    public Voucher searchVoucherByCode(String code) {
+        if (code == null || code.isBlank()) {
+            return null;
+        }
+        
+        
+
+        String sql
+                = "SELECT voucher_id, code, description, discount_type, discount_value, "
+                + "       min_order_value, start_date, end_date "
+                + "FROM voucher "
+                + "WHERE code = ? "
+                + "  AND (start_date IS NULL OR start_date <= NOW()) "
+                + "  AND (end_date   IS NULL OR end_date   >= NOW()) "
+                + "LIMIT 1";
+
+        try (Connection con = getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setString(1, code.trim().toUpperCase());
+
+            try (ResultSet rs = ps.executeQuery()) {
+                if (!rs.next()) {
+                    return null;
+                }
+
+                Timestamp tsStart = rs.getTimestamp("start_date");
+                Timestamp tsEnd = rs.getTimestamp("end_date");
+
+                LocalDateTime start = (tsStart == null) ? null : tsStart.toLocalDateTime();
+                LocalDateTime end = (tsEnd == null) ? null : tsEnd.toLocalDateTime();
+
+                return new Voucher(
+                        rs.getInt("voucher_id"),
+                        rs.getString("code"),
+                        rs.getString("description"),
+                        rs.getString("discount_type"),
+                        rs.getBigDecimal("discount_value"),
+                        rs.getBigDecimal("min_order_value"),
+                        start,
+                        end
+                );
+            }
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+            return null;
+        }
     }
 }

@@ -21,15 +21,20 @@
     <top>
         <HBox alignment="CENTER_LEFT" spacing="10" styleClass="header">
             <children>
-                <ImageView fitHeight="54.0" fitWidth="66.0" preserveRatio="true" styleClass="logo">
-               <image>
-                  <Image url="@../asset/images/logo.png" />
-               </image>
+                <ImageView  fitWidth="120" preserveRatio="true" styleClass="logo">
+                    <image>
+                        <Image url="@../asset/images/logo.png" />
+                    </image>
                 </ImageView>
                 
                 <!-- Spacer -->
-                <Region HBox.hgrow="ALWAYS" />
+                
 
+
+
+                <Region HBox.hgrow="ALWAYS" />
+                <Button fx:id="btnLogout" onAction="#handleCheckOut" text="Log out" />
+                
                 <ImageView fitHeight="30" fitWidth="30" preserveRatio="true" />
                 <Label fx:id="username" text="Admin" />
             </children>
@@ -40,6 +45,8 @@
     <left>
         <VBox spacing="8" styleClass="sidebar">
             <children>
+                <Button fx:id="btnDashboard" onAction="#openDashboard" styleClass="btnsidebar" text="Dashboard" />
+                <Button fx:id="btnProfile" onAction="#openProfile" styleClass="btnsidebar" text="Profile" />
                 <Button fx:id="btnOrders" onAction="#openOrders" styleClass="btnsidebar" text="Orders" />
                 <Button fx:id="btnMenu" onAction="#openMenu" styleClass="btnsidebar" text="Menu" />
                 <Button fx:id="btnEmployees" onAction="#openEmployees" styleClass="btnsidebar" text="Employees" />
@@ -47,7 +54,6 @@
                 <!--<Button fx:id="btnSalary" onAction="#openSalary" styleClass="btnsidebar" text="Employee Salary" />-->
                 <Button fx:id="btnCustomers" onAction="#openCustomers" styleClass="btnsidebar" text="Customers" />
                 <Button fx:id="btnVouchers" onAction="#openVouchers" styleClass="btnsidebar" text="Vouchers" />
-                <Button fx:id="btnCalculating" onAction="#openCalculating" styleClass="btnsidebar" text="Calculating" />
             </children>
         </VBox>
     </left>

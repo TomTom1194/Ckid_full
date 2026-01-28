@@ -1,6 +1,7 @@
 package com.ckid;
 
 import dao.IngredientsDAO;
+import dao.NotificationDAO;
 import javafx.event.ActionEvent;
 import javafx.fxml.FXML;
 import javafx.scene.control.Alert;
@@ -17,9 +18,8 @@ public class IngredientExportController {
     private TextField txtName;
     @FXML
     private TextField txtUnit;
-//    @FXML private TextField txtStock;
-    @FXML
-    private TextField txtEmployee;
+//    @FXML
+//    private TextField txtEmployee;
     @FXML
     private TextField txtQuantity;
 
@@ -44,12 +44,12 @@ public class IngredientExportController {
         txtName.setText(ing.getName());
         txtUnit.setText(ing.getUnit());
 
-        txtEmployee.setText(EMPLOYEE_DEFAULT);
+//        txtEmployee.setText(EMPLOYEE_DEFAULT);
 
         lockReadonly(txtIngredientId);
         lockReadonly(txtName);
         lockReadonly(txtUnit);
-        lockReadonly(txtEmployee);
+//        lockReadonly(txtEmployee);
 
         txtQuantity.setEditable(true);
         txtQuantity.setFocusTraversable(true);
@@ -70,9 +70,10 @@ public class IngredientExportController {
             return;
         }
 
-        String emp = txtEmployee.getText() == null ? "" : txtEmployee.getText().trim();
-        if (emp.isEmpty()) {
-            emp = EMPLOYEE_DEFAULT;
+         String empId = SessionController.get().getEmployeeId();
+        if (empId == null || empId.isBlank()) {
+            showError("Bạn chưa đăng nhập. Vui lòng đăng nhập lại.");
+            return;
         }
 
         String raw = txtQuantity.getText() == null ? "" : txtQuantity.getText().trim();
@@ -107,14 +108,14 @@ public class IngredientExportController {
         }
 
         IngredientsDAO dao = new IngredientsDAO();
-        IngredientsDAO.ExportResult result = dao.exportStock(selected.getIngredient_id(), qty, emp);
+        IngredientsDAO.ExportResult result = dao.exportStock(selected.getIngredient_id(), qty, empId);
 
         if (!result.success) {
             showError(result.message == null ? "Export thất bại." : result.message);
             return;
         }
 
-        int remain = (int) result.remaining; // hoặc sửa ExportResult.remaining thành int luôn (khuyến nghị)
+        int remain = (int) result.remaining;
 
         int threshold = selected.getSafety_stock();
         if (remain <= threshold) {
@@ -125,6 +126,15 @@ public class IngredientExportController {
                     + "\nĐề nghị nhập thêm nguyên liệu.");
             w.showAndWait();
         }
+
+        // 🔔 Notification: xuất kho
+        new NotificationDAO().insert(
+                "OUT",
+                "Xuất kho",
+                "Đã xuất " + qty + " " + selected.getUnit() + " " + selected.getName()
+                        + " (" + selected.getIngredient_id() + ")",
+                selected.getIngredient_id()
+        );
 
         closeWindow();
     }

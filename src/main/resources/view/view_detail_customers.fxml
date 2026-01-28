@@ -10,7 +10,8 @@
 
 <BorderPane xmlns="http://javafx.com/javafx/25"
             xmlns:fx="http://javafx.com/fxml/1"
-            fx:controller="com.ckid.ViewDetailCustomersController">
+            fx:controller="com.ckid.ViewDetailCustomersController"
+            stylesheets="@/styles/view_detail_customers.css">
 
     <top>
         <HBox alignment="CENTER_LEFT" spacing="20">

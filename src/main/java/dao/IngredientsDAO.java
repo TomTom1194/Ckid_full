@@ -4,6 +4,7 @@ import com.ckid.ConnectDB;
 import model.Ingredients;
 
 import java.sql.*;
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -269,9 +270,10 @@ public class IngredientsDAO {
     // =========================
     // 7) INSERT INGREDIENT (ADD)
     // =========================
-    public void insertIngredient(Ingredients i) {
-        String sql = "INSERT INTO ingredient(ingredient_id, name, unit, unit_price, supplier, expiry_date, stock, safety_stock) "
-                + "VALUES(?,?,?,?,?,?,?,?)";
+    public boolean insertIngredient(Ingredients i) {
+        String sql = "INSERT INTO ingredient (ingredient_id, name, unit, unit_price, supplier, expiry_date, safety_stock,stock) "
+                + "VALUES (?, ?, ?, ?, ?, ?, ?,?)";
+
         try (Connection con = getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {
 
             ps.setString(1, i.getIngredient_id());
@@ -280,18 +282,20 @@ public class IngredientsDAO {
             ps.setDouble(4, i.getUnit_price());
             ps.setString(5, i.getSupplier());
 
-            if (i.getExpiry_date() != null) {
-                ps.setDate(6, Date.valueOf(i.getExpiry_date()));
+            if (i.getExpiry_date() == null) {
+                ps.setNull(6, java.sql.Types.DATE);
             } else {
-                ps.setNull(6, Types.DATE);
+                ps.setDate(6, java.sql.Date.valueOf(i.getExpiry_date()));
             }
 
-            ps.setFloat(7, i.getStock());
-            ps.setInt(8, i.getSafety_stock());
+            ps.setInt(7, i.getSafety_stock());
+            ps.setInt(8, 0);
 
-            ps.executeUpdate();
+            return ps.executeUpdate() > 0;
+
         } catch (Exception e) {
             e.printStackTrace();
+            return false;
         }
     }
 
@@ -307,6 +311,7 @@ public class IngredientsDAO {
             ps.setString(2, i.getUnit());
             ps.setDouble(3, i.getUnit_price());
             ps.setString(4, i.getSupplier());
+            
 
             if (i.getExpiry_date() != null) {
                 ps.setDate(5, Date.valueOf(i.getExpiry_date()));
@@ -322,4 +327,85 @@ public class IngredientsDAO {
             e.printStackTrace();
         }
     }
+
+    public List<Ingredients> searchbyname(String name) {
+        List<Ingredients> list = new ArrayList<>();
+
+        String sql
+                = "SELECT * "
+                + "FROM ingredient "
+                + "WHERE name LIKE ?";
+
+        try (
+                Connection con = new ConnectDB().getConnect(); PreparedStatement ps = con.prepareStatement(sql)) {
+            ps.setString(1, "%" + name + "%");
+
+            ResultSet rs = ps.executeQuery();
+            while (rs.next()) {
+
+                LocalDate expiryDate = rs.getDate("expiry_date") != null
+                        ? rs.getDate("expiry_date").toLocalDate()
+                        : null;
+
+                Ingredients ing = new Ingredients(
+                        rs.getString("ingredient_id"),
+                        rs.getString("name"),
+                        rs.getString("unit"),
+                        rs.getDouble("unit_price"),
+                        rs.getString("supplier"),
+                        expiryDate,
+                        rs.getInt("safety_stock"),
+                        rs.getInt("stock")
+                );
+
+                list.add(ing);
+            }
+
+        } catch (SQLException e) {
+            e.printStackTrace();
+        }
+        return list;
+    }
+
+    public String generateNextIngredientId() {
+        String sql = "SELECT MAX(ingredient_id) AS max_id FROM ingredient WHERE ingredient_id LIKE 'ING%'";
+        try (Connection con = getConnection(); PreparedStatement ps = con.prepareStatement(sql); ResultSet rs = ps.executeQuery()) {
+
+            int next = 1; // default ING001
+
+            if (rs.next()) {
+                String maxId = rs.getString("max_id"); // ví dụ ING057
+                if (maxId != null && maxId.startsWith("ING")) {
+                    String numberPart = maxId.substring(3); // "057"
+                    next = Integer.parseInt(numberPart) + 1;
+                }
+            }
+
+            return "ING" + String.format("%03d", next);
+
+        } catch (Exception e) {
+            e.printStackTrace();
+            return "ING001";
+        }
+    }
+
+    public boolean existsByNameAndSupplier(String name, String supplier) {
+        String sql = "SELECT 1 FROM ingredient "
+                + "WHERE LOWER(TRIM(name)) = LOWER(TRIM(?)) "
+                + "  AND LOWER(TRIM(supplier)) = LOWER(TRIM(?)) "
+                + "LIMIT 1";
+        try (Connection con = getConnection(); PreparedStatement ps = con.prepareStatement(sql)) {
+
+            ps.setString(1, name == null ? "" : name.trim());
+            ps.setString(2, supplier == null ? "" : supplier.trim());
+
+            try (ResultSet rs = ps.executeQuery()) {
+                return rs.next();
+            }
+        } catch (Exception e) {
+            e.printStackTrace();
+            return false;
+        }
+    }
+
 }

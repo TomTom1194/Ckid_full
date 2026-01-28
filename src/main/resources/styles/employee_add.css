@@ -1,0 +1,155 @@
+/* ================= ROOT ================= */
+.root {
+    -fx-background-color: #ffffff;
+    -fx-font-family: "Segoe UI";
+}
+
+/* ================= LABEL ================= */
+.label {
+    -fx-text-fill: #7f5539;
+    -fx-font-size: 13px;
+}
+
+.label:title {
+    -fx-font-size: 20px;
+    -fx-font-weight: bold;
+}
+
+/* ================= TEXT FIELD ================= */
+.text-field,
+.password-field,
+.date-picker,
+.combo-box {
+    -fx-background-color: white;
+    -fx-border-color: #7f5539;
+    -fx-border-radius: 14;
+    -fx-background-radius: 14;
+    -fx-padding: 6 10;
+    -fx-text-fill: #4b2e1e;
+}
+
+/* focus */
+.text-field:focused,
+.password-field:focused,
+.date-picker:focused,
+.combo-box:focused {
+    -fx-border-color: #9c6b4f;
+    -fx-border-width: 1.5;
+}
+
+/* prompt */
+.text-field:focused .prompt-text,
+.text-field .prompt-text {
+    -fx-text-fill: #b08968;
+}
+
+/* ================= DATE PICKER ================= */
+.date-picker .arrow-button {
+    -fx-background-color: #7f5539;
+    -fx-background-radius: 0 14 14 0;
+}
+
+.date-picker .arrow {
+    -fx-background-color: white;
+}
+
+/* ================= COMBO BOX ================= */
+.combo-box {
+    -fx-padding: 2 6;
+}
+
+.combo-box .list-cell {
+    -fx-text-fill: #4b2e1e;
+    -fx-font-weight: bold;
+}
+
+/* arrow */
+.combo-box .arrow-button {
+    -fx-background-color: #7f5539;
+    -fx-background-radius: 0 14 14 0;
+}
+
+.combo-box .arrow {
+    -fx-background-color: white;
+}
+
+/* dropdown */
+.combo-box-popup .list-view {
+    -fx-background-color: #fffaf6;
+    -fx-border-color: #7f5539;
+    -fx-border-radius: 10;
+}
+
+.combo-box-popup .list-cell {
+    -fx-text-fill: #4b2e1e;
+    -fx-background-color: transparent;
+    -fx-padding: 8 12;
+}
+
+.combo-box-popup .list-cell:hover {
+    -fx-background-color: #e7d7cc;
+}
+
+.combo-box-popup .list-cell:selected {
+    -fx-background-color: #7f5539;
+    -fx-text-fill: white;
+}
+
+/* ================= BUTTON ================= */
+.button {
+    -fx-background-color: #7f5539;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 18;
+    -fx-padding: 6 20;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: #9c6b4f;
+}
+
+.button:pressed {
+    -fx-background-color: #5f3d2a;
+}
+
+/* secondary button (Close / Cancel) */
+.button.secondary {
+    -fx-background-color: transparent;
+    -fx-text-fill: #7f5539;
+    -fx-border-color: #7f5539;
+    -fx-border-radius: 18;
+}
+
+.button.secondary:hover {
+    -fx-background-color: #f3e9e3;
+}
+
+/* ================= IMAGE VIEW ================= */
+.image-view {
+    -fx-border-color: #7f5539;
+    -fx-border-radius: 12;
+    -fx-background-radius: 12;
+}
+
+/* ================= ERROR / INFO LABEL ================= */
+.label.error {
+    -fx-text-fill: #c0392b;
+    -fx-font-weight: normal;
+}
+
+.label.success {
+    -fx-text-fill: #2e7d32;
+    -fx-font-weight: normal;
+}
+
+/* ================= SEPARATOR ================= */
+.separator {
+    -fx-background-color: #e0d6cf;
+}
+
+/* ================= LAYOUT HELP ================= */
+.hbox,
+.vbox {
+    -fx-spacing: 10;
+}

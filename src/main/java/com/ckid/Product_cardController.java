@@ -23,6 +23,7 @@ import javafx.geometry.Side;
 import java.util.function.Consumer;
 import javafx.scene.control.Alert;
 import javafx.scene.control.ButtonType;
+import model.Employees;
 
 public class Product_cardController implements Initializable {
 
@@ -63,6 +64,7 @@ public class Product_cardController implements Initializable {
                 updatePrice(newVal);
             }
         });
+        applyRolePermission();
     }
 
     public void setData(Product p) {
@@ -72,14 +74,32 @@ public class Product_cardController implements Initializable {
         updatePrice(cbSize.getValue());
 
         try {
-            Path imgPath = Path.of(System.getProperty("user.dir"), "uploads", p.getImage());
+            String img = p.getImage();
+
+            if (img == null || img.isBlank()) {
+                imgProduct.setImage(null);
+                return;
+            }
+
+            Path imgPath = Path.of(img);
+
+            
+//            if (!imgPath.isAbsolute()) {
+//                imgPath = Path.of(System.getProperty("user.dir"), "uploads", img);
+//            }
+
             if (Files.exists(imgPath)) {
-                imgProduct.setImage(new Image(imgPath.toUri().toString() + "?t=" + System.currentTimeMillis(), true));
+                imgProduct.setImage(new Image(
+                        imgPath.toUri().toString() + "?t=" + System.currentTimeMillis(),
+                        true
+                ));
             } else {
                 imgProduct.setImage(null);
             }
 
-        } catch (Exception ignored) {
+        } catch (Exception ex) {
+            imgProduct.setImage(null);
+            ex.printStackTrace();
         }
     }
 
@@ -131,7 +151,7 @@ public class Product_cardController implements Initializable {
             new Alert(Alert.AlertType.WARNING,
                     "Quantity must be at least 1.")
                     .show();
-            
+
             return;
         }
 
@@ -196,4 +216,18 @@ public class Product_cardController implements Initializable {
 
         void accept(A a, B b, C c);
     }
+    
+    private void applyRolePermission() {
+    Employees emp = SessionController.get();
+    if (emp == null) return;
+
+    String role = emp.getRole();
+    role = role == null ? "" : role.trim().toUpperCase();
+
+    if ("LEADER".equals(role) || "STAFF".equals(role)) {
+        btnOption.setVisible(false);
+        btnOption.setManaged(false);
+    }
+}
+
 }

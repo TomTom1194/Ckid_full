@@ -1,7 +1,37 @@
-/*
- * Empty Stylesheet file.
- */
+.root {
+    -fx-background-color: #f8f3ed;
+}
 
-.mainFxmlClass {
+/* Title */
+.label {
+    -fx-text-fill: #4a2e1f;
+}
 
+.label.title {
+    -fx-text-fill: #7f5539;
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+}
+
+/* Value labels */
+.label.value {
+    -fx-font-weight: bold;
+    -fx-text-fill: #6b4630;
+}
+
+/* Buttons */
+.button {
+    -fx-background-color: #7f5539;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 8;
+}
+
+.button:hover {
+    -fx-background-color: #6b4630;
+}
+
+.button.cancel {
+    -fx-background-color: #d4a373;
+    -fx-text-fill: #4a2e1f;
 }

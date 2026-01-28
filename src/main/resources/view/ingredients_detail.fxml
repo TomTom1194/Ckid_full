@@ -11,7 +11,7 @@
 <?import javafx.scene.layout.VBox?>
 <?import javafx.scene.text.Font?>
 
-<BorderPane prefHeight="560.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ckid.IngredientsDetailController">
+<BorderPane prefHeight="560.0" prefWidth="600.0" xmlns="http://javafx.com/javafx/25" xmlns:fx="http://javafx.com/fxml/1" fx:controller="com.ckid.IngredientsDetailController" stylesheets="/styles/ingredients_detail.css">
 
     <!-- ===== TITLE ===== -->
     <top>
@@ -65,6 +65,12 @@
                     <Label prefWidth="120" text="Safety Stock" />
                     <TextField fx:id="stockField" prefWidth="260" />
                 </HBox>
+            <HBox layoutX="10.0" layoutY="226.0" spacing="10">
+               <children>
+                  <Label prefWidth="120" text="Stock" />
+                  <TextField fx:id="stock" prefWidth="260" />
+               </children>
+            </HBox>
 
             </VBox>
         </VBox>

@@ -18,7 +18,11 @@
         <URL value="@/styles/cart_detail.css" />
     </stylesheets>
     <children>
-        <VBox layoutX="31.0" layoutY="53.0" prefHeight="282.0" prefWidth="539.0" spacing="8.0">
+        <VBox spacing="8.0"
+              AnchorPane.topAnchor="50.0"
+              AnchorPane.leftAnchor="20.0"
+              AnchorPane.rightAnchor="20.0"
+              AnchorPane.bottomAnchor="60.0">
             <children>
                 <HBox alignment="CENTER_LEFT" prefHeight="28.0" prefWidth="539.0" spacing="12.0">
                     <children>
@@ -29,7 +33,8 @@
                 <HBox alignment="CENTER_LEFT" layoutX="10.0" layoutY="10.0" prefHeight="28.0" prefWidth="539.0" spacing="12.0">
                     <children>
                         <Label prefHeight="17.0" prefWidth="105.0" text="Voucher Code: " />
-                        <ComboBox fx:id="cbVoucher" prefHeight="17.0" prefWidth="151.0" />
+                        <TextField fx:id="tfVoucher" prefHeight="26.0" prefWidth="152.0" />
+                        <Button fx:id="btnVoucher" mnemonicParsing="false" onAction="#onVoucherSearch" text="search" />
                     </children>
                 </HBox>
                 <HBox alignment="CENTER_LEFT" layoutX="10.0" layoutY="44.0" prefHeight="28.0" prefWidth="539.0" spacing="12.0">
@@ -38,7 +43,9 @@
                         <ComboBox fx:id="cbPayment" prefHeight="17.0" prefWidth="151.0" />
                     </children>
                 </HBox>
-                <TableView fx:id="tbItems" onMouseClicked="#onSelect" prefHeight="143.0" prefWidth="564.0">
+                <TableView fx:id="tbItems"
+                           VBox.vgrow="ALWAYS"
+                           onMouseClicked="#onSelect">
                     <columns>
                         <TableColumn fx:id="colProductId" prefWidth="75.0" text="product_id" />
                         <TableColumn fx:id="colName" prefWidth="115.0" text="name" />

@@ -1,7 +1,40 @@
-/*
- * Empty Stylesheet file.
- */
+/* ===============================
+   ADD VOUCHER STYLE
+   Key color: #7f5539
+   =============================== */
 
-.mainFxmlClass {
+.root {
+    -fx-background-color: #f8f5f2;
+    -fx-font-family: "Segoe UI";
+}
 
+/* ===== LABEL ===== */
+.label {
+    -fx-text-fill: #3e2723;
+    -fx-font-weight: bold;
+}
+
+/* ===== INPUT ===== */
+.text-field,
+.combo-box,
+.date-picker {
+    -fx-background-radius: 6;
+    -fx-border-radius: 6;
+    -fx-border-color: #7f5539;
+    -fx-focus-color: #7f5539;
+    -fx-faint-focus-color: transparent;
+}
+
+/* ===== BUTTON ===== */
+.button {
+    -fx-background-color: #7f5539;
+    -fx-text-fill: white;
+    -fx-font-weight: bold;
+    -fx-background-radius: 6;
+    -fx-padding: 6 14;
+    -fx-cursor: hand;
+}
+
+.button:hover {
+    -fx-background-color: #6b4630;
 }

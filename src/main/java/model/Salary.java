@@ -7,6 +7,7 @@ import java.time.LocalDateTime;
 public class Salary {
     private int id;
     private String employeeId;
+    private String fullName;
     private LocalDate monthYear;   
     private BigDecimal baseSalary;
     private float totalHours;
@@ -18,6 +19,7 @@ public class Salary {
 
     public int getId() { return id; }
     public String getEmployeeId() { return employeeId; }
+    public String getFullName() { return fullName; }
     public LocalDate getMonthYear() { return monthYear; }
     public BigDecimal getBaseSalary() { return baseSalary; }
     public float getTotalHours() { return totalHours; }
@@ -29,6 +31,7 @@ public class Salary {
 
     public void setId(int id) { this.id = id; }
     public void setEmployeeId(String employeeId) { this.employeeId = employeeId; }
+    public void setFullName(String fullName) { this.fullName = fullName; }
     public void setMonthYear(LocalDate monthYear) { this.monthYear = monthYear; }
     public void setBaseSalary(BigDecimal baseSalary) { this.baseSalary = baseSalary; }
     public void setTotalHours(float totalHours) { this.totalHours = totalHours; }
